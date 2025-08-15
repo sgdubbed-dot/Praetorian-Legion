@@ -198,7 +198,7 @@ const Campaigns = ({ campaigns }) => {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-700 mb-4">{campaign.description}</p>
+              <p className="text-sm text-slate-700 mb-4 line-clamp-2">{campaign.description}</p>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
