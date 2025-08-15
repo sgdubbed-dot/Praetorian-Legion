@@ -224,7 +224,11 @@ const Campaigns = ({ campaigns }) => {
               </div>
 
               <div className="flex gap-2 mt-4 pt-4 border-t">
-                <Button size="sm" className="flex-1">
+                <Button 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={() => setSelectedCampaign(campaign)}
+                >
                   View Details
                 </Button>
                 <Button variant="outline" size="sm">
