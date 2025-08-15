@@ -27,6 +27,8 @@ import {
 } from 'lucide-react';
 
 const CampaignDetails = ({ campaign, onBack }) => {
+  const [activeTab, setActiveTab] = useState('overview');
+
   const getStatusBadge = (status) => {
     switch (status) {
       case 'running':
