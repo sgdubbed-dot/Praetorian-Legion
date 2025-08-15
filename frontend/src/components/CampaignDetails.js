@@ -78,6 +78,79 @@ const CampaignDetails = ({ campaign, onBack }) => {
                 <p className="text-slate-700 leading-relaxed">{campaign.description}</p>
               </div>
 
+              {campaign.details && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold">Campaign Strategy</h3>
+                  
+                  {isResurrectionCampaign ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 bg-blue-50 rounded-lg">
+                        <p className="text-sm font-medium text-blue-800">Total Dead Leads</p>
+                        <p className="text-2xl font-bold text-blue-900">{campaign.details.totalDeadLeads?.toLocaleString()}</p>
+                      </div>
+                      <div className="p-4 bg-green-50 rounded-lg">
+                        <p className="text-sm font-medium text-green-800">Non-DNC Leads</p>
+                        <p className="text-2xl font-bold text-green-900">{campaign.details.nonDncLeads?.toLocaleString()}</p>
+                      </div>
+                      <div className="p-4 bg-purple-50 rounded-lg">
+                        <p className="text-sm font-medium text-purple-800">Target Revival</p>
+                        <p className="text-2xl font-bold text-purple-900">{campaign.details.targetRevival}</p>
+                      </div>
+                      <div className="p-4 bg-orange-50 rounded-lg">
+                        <p className="text-sm font-medium text-orange-800">Expected Closes</p>
+                        <p className="text-2xl font-bold text-orange-900">{campaign.details.expectedCloses}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {campaign.details.targetDemographic && (
+                        <div className="p-4 bg-blue-50 rounded-lg">
+                          <p className="text-sm font-medium text-blue-800">Target Demographic</p>
+                          <p className="text-lg font-bold text-blue-900">{campaign.details.targetDemographic}</p>
+                        </div>
+                      )}
+                      {campaign.details.avgLoanAmount && (
+                        <div className="p-4 bg-green-50 rounded-lg">
+                          <p className="text-sm font-medium text-green-800">Avg Loan Amount</p>
+                          <p className="text-lg font-bold text-green-900">{campaign.details.avgLoanAmount}</p>
+                        </div>
+                      )}
+                      {campaign.details.conversionRate && (
+                        <div className="p-4 bg-purple-50 rounded-lg">
+                          <p className="text-sm font-medium text-purple-800">Conversion Rate</p>
+                          <p className="text-lg font-bold text-purple-900">{campaign.details.conversionRate}</p>
+                        </div>
+                      )}
+                      {campaign.details.campaignLength && (
+                        <div className="p-4 bg-orange-50 rounded-lg">
+                          <p className="text-sm font-medium text-orange-800">Campaign Length</p>
+                          <p className="text-lg font-bold text-orange-900">{campaign.details.campaignLength}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="p-4 bg-slate-50 rounded-lg">
+                    <h4 className="font-semibold mb-3">Campaign Tactics</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {campaign.details.touchPoints?.map((point, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          <span className="text-sm text-slate-700">{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {campaign.details.currentProgress && (
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold text-blue-900 mb-2">Current Progress</h4>
+                      <p className="text-blue-800">{campaign.details.currentProgress}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {isResurrectionCampaign && campaign.details && (
                 <div className="space-y-4">
                   <h3 className="text-lg font-semibold">Campaign Strategy</h3>
