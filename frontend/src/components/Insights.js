@@ -19,6 +19,7 @@ import {
   FileText,
   Activity
 } from 'lucide-react';
+import InsightReport from './InsightReport';
 
 const Insights = ({ insights }) => {
   const [searchTerm, setSearchTerm] = useState('');
