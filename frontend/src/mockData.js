@@ -7,7 +7,7 @@ export const campaigns = [
     type: "Lead Nurturing",
     status: "running",
     created: "2024-12-01",
-    leads: 140,
+    leads: 115,
     description: "6-month drip campaign targeting 3,247 dead leads through social engagement and forum outreach. Goal: Resurrect 30% of non-DNC leads with 30% close ratio. Estimated sales potential: $14.6M",
     platforms: ["Email", "Facebook", "LinkedIn", "Forums"],
     details: {
