@@ -28,6 +28,7 @@ import {
 
 const CampaignDetails = ({ campaign, onBack }) => {
   const [activeTab, setActiveTab] = useState('overview');
+  const isResurrectionCampaign = campaign.id === 0;
 
   const getStatusBadge = (status) => {
     switch (status) {
@@ -56,8 +57,6 @@ const CampaignDetails = ({ campaign, onBack }) => {
         return <Badge variant="secondary">{status}</Badge>;
     }
   };
-
-  const isResurrectionCampaign = campaign.id === 0;
 
   return (
     <div className="space-y-6">
