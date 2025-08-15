@@ -372,10 +372,10 @@ const CampaignDetails = ({ campaign, onBack }) => {
                       <span className="text-sm font-medium">{campaign.details.campaignLength}</span>
                     </div>
                   )}
-                  {(campaign.details.avgDealSize || campaign.details.avgLoanAmount) && (
+                  {(campaign.details.avgDealSize || campaign.details.avgLoanAmount || campaign.details.avgRefinanceAmount) && (
                     <div className="flex justify-between">
                       <span className="text-sm text-slate-600">Avg Deal Size</span>
-                      <span className="text-sm font-medium">{campaign.details.avgDealSize || campaign.details.avgLoanAmount}</span>
+                      <span className="text-sm font-medium">{campaign.details.avgDealSize || campaign.details.avgLoanAmount || campaign.details.avgRefinanceAmount}</span>
                     </div>
                   )}
                   {(campaign.details.estimatedRevenue || campaign.details.conversionRate) && (
@@ -396,16 +396,42 @@ const CampaignDetails = ({ campaign, onBack }) => {
           {isResurrectionCampaign && campaign.details && (
             <Card>
               <CardHeader>
+                <CardTitle>Key Metrics</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="text-center p-3 bg-red-50 rounded-lg">
+                  <p className="text-sm text-red-700">DNC Rate</p>
+                  <p className="text-lg font-bold text-red-900">{campaign.details.keyMetrics.dncPercentage}</p>
+                </div>
+                <div className="text-center p-3 bg-blue-50 rounded-lg">
+                  <p className="text-sm text-blue-700">Eligible Leads</p>
+                  <p className="text-lg font-bold text-blue-900">{campaign.details.keyMetrics.eligibleLeads.toLocaleString()}</p>
+                </div>
+                <div className="text-center p-3 bg-green-50 rounded-lg">
+                  <p className="text-sm text-green-700">ROI</p>
+                  <p className="text-lg font-bold text-green-900">{campaign.details.keyMetrics.roi}</p>
+                </div>
+                <div className="text-center p-3 bg-purple-50 rounded-lg">
+                  <p className="text-sm text-purple-700">Cost per Lead</p>
+                  <p className="text-lg font-bold text-purple-900">{campaign.details.keyMetrics.costPerLead}</p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {isResurrectionCampaign && campaign.details && (
+            <Card>
+              <CardHeader>
                 <CardTitle>Progress Tracking</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-sm font-medium">Revival Progress</span>
-                    <span className="text-sm text-slate-600">22%</span>
+                    <span className="text-sm text-slate-600">12.4%</span>
                   </div>
-                  <Progress value={22} className="h-3" />
-                  <p className="text-xs text-slate-500 mt-1">162 of 730 target leads resurrected</p>
+                  <Progress value={12.4} className="h-3" />
+                  <p className="text-xs text-slate-500 mt-1">103 of 828 target leads resurrected</p>
                 </div>
 
                 <div className="pt-4 border-t">
@@ -431,7 +457,7 @@ const CampaignDetails = ({ campaign, onBack }) => {
               </Button>
               <Button variant="outline" className="w-full">
                 <MessageCircle className="w-4 h-4 mr-2" />
-                Social Posts
+                SMS Campaign
               </Button>
               <Button variant="outline" className="w-full">
                 <ExternalLink className="w-4 h-4 mr-2" />
