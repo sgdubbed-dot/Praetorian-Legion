@@ -2,6 +2,27 @@
 
 export const campaigns = [
   {
+    id: 0,
+    name: "Dead Lead Resurrection",
+    type: "Lead Nurturing",
+    status: "running",
+    created: "2024-12-01",
+    leads: 162,
+    description: "6-month drip campaign targeting 3,247 dead leads through social engagement and forum outreach. Goal: Resurrect 30% of non-DNC leads with 30% close ratio. Estimated sales potential: $14.6M",
+    platforms: ["Email", "Facebook", "LinkedIn", "Forums"],
+    details: {
+      totalDeadLeads: 3247,
+      nonDncLeads: 2435,
+      targetRevival: "30% (730 leads)",
+      expectedCloses: "219 deals",
+      avgDealSize: "$485,000",
+      estimatedRevenue: "$14.6M",
+      campaignLength: "6 months",
+      touchPoints: ["Email drip sequence", "Social media engagement", "Forum participation", "Direct outreach"],
+      currentProgress: "22% revival rate (162 leads resurrected)"
+    }
+  },
+  {
     id: 1,
     name: "First-Time Homebuyer Outreach",
     type: "Lead Discovery",
