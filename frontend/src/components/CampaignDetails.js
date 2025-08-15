@@ -229,20 +229,30 @@ const CampaignDetails = ({ campaign, onBack }) => {
                 </div>
               </div>
 
-              {isResurrectionCampaign && campaign.details && (
+              {campaign.details && (
                 <div className="pt-4 border-t space-y-3">
-                  <div className="flex justify-between">
-                    <span className="text-sm text-slate-600">Campaign Length</span>
-                    <span className="text-sm font-medium">{campaign.details.campaignLength}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-sm text-slate-600">Avg Deal Size</span>
-                    <span className="text-sm font-medium">{campaign.details.avgDealSize}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-sm text-slate-600">Est. Revenue</span>
-                    <span className="text-sm font-medium text-green-600">{campaign.details.estimatedRevenue}</span>
-                  </div>
+                  {campaign.details.campaignLength && (
+                    <div className="flex justify-between">
+                      <span className="text-sm text-slate-600">Campaign Length</span>
+                      <span className="text-sm font-medium">{campaign.details.campaignLength}</span>
+                    </div>
+                  )}
+                  {(campaign.details.avgDealSize || campaign.details.avgLoanAmount) && (
+                    <div className="flex justify-between">
+                      <span className="text-sm text-slate-600">Avg Deal Size</span>
+                      <span className="text-sm font-medium">{campaign.details.avgDealSize || campaign.details.avgLoanAmount}</span>
+                    </div>
+                  )}
+                  {(campaign.details.estimatedRevenue || campaign.details.conversionRate) && (
+                    <div className="flex justify-between">
+                      <span className="text-sm text-slate-600">
+                        {campaign.details.estimatedRevenue ? 'Est. Revenue' : 'Conversion Rate'}
+                      </span>
+                      <span className="text-sm font-medium text-green-600">
+                        {campaign.details.estimatedRevenue || campaign.details.conversionRate}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
             </CardContent>
