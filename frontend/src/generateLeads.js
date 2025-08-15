@@ -102,7 +102,7 @@ function generateLead(id, status) {
   };
 }
 
-// Generate leads according to KPI numbers
+// Generate leads according to KPI numbers: Total Active = 302, Dead = 3247
 const leads = [];
 let id = 1;
 
