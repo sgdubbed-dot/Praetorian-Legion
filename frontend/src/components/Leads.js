@@ -150,6 +150,15 @@ const Leads = ({ leads = extendedLeads }) => {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedLead, setSelectedLead] = useState(null);
 
+  if (selectedLead) {
+    return (
+      <LeadDetails 
+        lead={selectedLead} 
+        onBack={() => setSelectedLead(null)} 
+      />
+    );
+  }
+
   const getStatusBadge = (status) => {
     switch (status) {
       case 'hot':
