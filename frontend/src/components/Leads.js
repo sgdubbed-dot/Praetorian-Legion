@@ -22,6 +22,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import LeadDetails from './LeadDetails';
+import { leads } from '../leadsData';
 
 // Extended leads data for demonstration
 const extendedLeads = [
