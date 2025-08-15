@@ -108,7 +108,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
       {/* Header Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <Card className="cursor-pointer hover:shadow-md transition-shadow" 
-              onClick={() => setStatusFilter(statusFilter === 'hot' ? 'all' : 'hot')}>
+              onClick={() => {setStatusFilter(statusFilter === 'hot' ? 'all' : 'hot'); setCurrentPage(1);}}>
           <CardContent className="p-4 text-center">
             <Flame className="w-6 h-6 text-red-600 mx-auto mb-2" />
             <p className="text-2xl font-bold text-red-600">{statusCounts.hot}</p>
@@ -117,7 +117,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
         </Card>
         
         <Card className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setStatusFilter(statusFilter === 'warm' ? 'all' : 'warm')}>
+              onClick={() => {setStatusFilter(statusFilter === 'warm' ? 'all' : 'warm'); setCurrentPage(1);}}>
           <CardContent className="p-4 text-center">
             <Star className="w-6 h-6 text-orange-600 mx-auto mb-2" />
             <p className="text-2xl font-bold text-orange-600">{statusCounts.warm}</p>
@@ -126,7 +126,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
         </Card>
         
         <Card className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setStatusFilter(statusFilter === 'cold' ? 'all' : 'cold')}>
+              onClick={() => {setStatusFilter(statusFilter === 'cold' ? 'all' : 'cold'); setCurrentPage(1);}}>
           <CardContent className="p-4 text-center">
             <Snowflake className="w-6 h-6 text-blue-600 mx-auto mb-2" />
             <p className="text-2xl font-bold text-blue-600">{statusCounts.cold}</p>
@@ -135,7 +135,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
         </Card>
         
         <Card className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setStatusFilter(statusFilter === 'dead' ? 'all' : 'dead')}>
+              onClick={() => {setStatusFilter(statusFilter === 'dead' ? 'all' : 'dead'); setCurrentPage(1);}}>
           <CardContent className="p-4 text-center">
             <Skull className="w-6 h-6 text-slate-600 mx-auto mb-2" />
             <p className="text-2xl font-bold text-slate-600">{statusCounts.dead}</p>
@@ -144,7 +144,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
         </Card>
         
         <Card className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setStatusFilter(statusFilter === 'resurrected' ? 'all' : 'resurrected')}>
+              onClick={() => {setStatusFilter(statusFilter === 'resurrected' ? 'all' : 'resurrected'); setCurrentPage(1);}}>
           <CardContent className="p-4 text-center">
             <RotateCcw className="w-6 h-6 text-green-600 mx-auto mb-2" />
             <p className="text-2xl font-bold text-green-600">{statusCounts.resurrected}</p>
