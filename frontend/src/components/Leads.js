@@ -168,10 +168,10 @@ const Leads = ({ leads: propsLeads = leads }) => {
             </div>
             <Button
               variant={statusFilter === 'all' ? 'default' : 'outline'}
-              onClick={() => setStatusFilter('all')}
+              onClick={() => {setStatusFilter('all'); setCurrentPage(1);}}
               size="sm"
             >
-              All ({leads.length})
+              All ({propsLeads.length})
             </Button>
           </div>
         </CardContent>
