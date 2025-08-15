@@ -237,14 +237,29 @@ const Insights = ({ insights }) => {
 
               {/* Action Buttons */}
               <div className="flex gap-2 pt-4 border-t">
-                <Button size="sm" className="flex-1">
+                <Button 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedInsight(insight);
+                  }}
+                >
                   <Eye className="w-4 h-4 mr-2" />
                   View Full Report
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <Download className="w-4 h-4" />
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <Share className="w-4 h-4" />
                 </Button>
               </div>
