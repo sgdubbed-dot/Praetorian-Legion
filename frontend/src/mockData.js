@@ -19,7 +19,7 @@ export const campaigns = [
       estimatedRevenue: "$14.6M",
       campaignLength: "6 months",
       touchPoints: ["Email drip sequence", "Social media engagement", "Forum participation", "Direct outreach"],
-      currentProgress: "22% revival rate (140 leads resurrected)"
+      currentProgress: "22% revival rate (103 leads resurrected so far)"
     }
   },
   {
