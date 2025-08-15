@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { 
   ArrowLeft,
   Target, 
@@ -16,7 +17,13 @@ import {
   ExternalLink,
   Mail,
   MessageCircle,
-  BarChart3
+  BarChart3,
+  MessageSquare,
+  Phone,
+  AlertTriangle,
+  Clock,
+  Zap,
+  TrendingDown
 } from 'lucide-react';
 
 const CampaignDetails = ({ campaign, onBack }) => {
