@@ -22,7 +22,8 @@ import {
   Pause,
   AlertCircle
 } from 'lucide-react';
-import { campaigns, leads, agents, kpis, insights, forums, settings } from '../mockData';
+import { campaigns, agents, kpis, insights, forums, settings } from '../mockData';
+import { leads } from '../leadsData';
 import CampaignControl from './CampaignControl';
 import Campaigns from './Campaigns';
 import Leads from './Leads';
