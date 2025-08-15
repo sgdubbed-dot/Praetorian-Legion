@@ -24,43 +24,83 @@ export const campaigns = [
   },
   {
     id: 1,
-    name: "First-Time Homebuyer Outreach",
+    name: "First-Time Homebuyer Outreach", 
     type: "Lead Discovery",
     status: "running",
     created: "2024-12-15",
-    leads: 45,
-    description: "Target millennials and Gen-Z looking to purchase their first home",
-    platforms: ["Facebook", "Instagram", "Reddit"]
+    leads: 35,
+    description: "Target millennials and Gen-Z looking to purchase their first home with FHA loan products and down payment assistance programs.",
+    platforms: ["Facebook", "Instagram", "Reddit"],
+    details: {
+      targetDemographic: "Ages 25-35",
+      avgIncomeRange: "$50k-$85k",
+      preferredLoanType: "FHA",
+      avgLoanAmount: "$350,000",
+      conversionRate: "18.5%",
+      campaignLength: "3 months",
+      touchPoints: ["Social media ads", "Educational content", "First-time buyer webinars", "Down payment calculators"],
+      currentProgress: "35 qualified leads generated, 6 pre-approvals completed"
+    }
   },
   {
     id: 2,
     name: "Refinance Opportunity Hunters",
-    type: "Lead Nurturing",
+    type: "Lead Nurturing", 
     status: "running",
     created: "2024-12-10",
-    leads: 32,
-    description: "Homeowners with rates above 6% seeking refinancing options",
-    platforms: ["LinkedIn", "Facebook Groups"]
+    leads: 28,
+    description: "Homeowners with rates above 6% seeking refinancing options to lower monthly payments and reduce total interest costs.",
+    platforms: ["LinkedIn", "Facebook Groups"],
+    details: {
+      targetCriteria: "Current rate >6%",
+      avgCurrentRate: "6.8%",
+      potentialSavings: "$340-580/month",
+      avgLoanAmount: "$485,000",
+      conversionRate: "31.2%",
+      campaignLength: "2 months",
+      touchPoints: ["Rate comparison tools", "Savings calculators", "Email alerts", "Direct phone calls"],
+      currentProgress: "28 active prospects, 12 applications in process"
+    }
   },
   {
     id: 3,
     name: "Jumbo Mortgage Elite",
     type: "Research",
-    status: "completed",
+    status: "completed", 
     created: "2024-12-05",
-    leads: 18,
-    description: "High-net-worth individuals seeking jumbo mortgages ($750k+)",
-    platforms: ["LinkedIn", "Private Groups"]
+    leads: 15,
+    description: "High-net-worth individuals seeking jumbo mortgages ($750k+) for luxury home purchases and investment properties.",
+    platforms: ["LinkedIn", "Private Groups"],
+    details: {
+      targetWealth: "$500k+ annual income",
+      avgLoanAmount: "$1.2M",
+      targetProperties: "Luxury homes, investment",
+      creditScoreMin: "740+",
+      conversionRate: "45%",
+      campaignLength: "6 weeks",
+      touchPoints: ["Private banking referrals", "Wealth management partnerships", "Exclusive property showcases", "White-glove service"],
+      currentProgress: "Campaign completed - 15 leads, 7 closed deals, $8.4M funded"
+    }
   },
   {
     id: 4,
     name: "Equity Release Campaign",
     type: "Lead Discovery",
     status: "running",
-    created: "2024-12-08",
-    leads: 28,
-    description: "Homeowners with 20+ years equity for cash-out refinancing",
-    platforms: ["Facebook", "NextDoor"]
+    created: "2024-12-08", 
+    leads: 24,
+    description: "Homeowners with 20+ years equity for cash-out refinancing to fund home improvements, debt consolidation, or investments.",
+    platforms: ["Facebook", "NextDoor"],
+    details: {
+      targetEquity: "20+ years ownership",
+      avgHomeValue: "$650,000",
+      avgCashOut: "$185,000",
+      commonUses: "Home improvement, debt consolidation",
+      conversionRate: "22%",
+      campaignLength: "4 months", 
+      touchPoints: ["Neighborhood targeting", "Home value estimates", "Cash-out calculators", "Contractor partnerships"],
+      currentProgress: "24 leads identified, 8 appraisals scheduled"
+    }
   },
   {
     id: 5,
@@ -68,9 +108,19 @@ export const campaigns = [
     type: "Lead Nurturing",
     status: "running",
     created: "2024-12-12",
-    leads: 22,
-    description: "Real estate investors seeking financing for rental properties",
-    platforms: ["BiggerPockets", "LinkedIn"]
+    leads: 18,
+    description: "Real estate investors seeking financing for rental properties, fix-and-flip projects, and portfolio expansion.",
+    platforms: ["BiggerPockets", "LinkedIn"],
+    details: {
+      investorTypes: "Buy & hold, fix & flip",
+      avgLoanAmount: "$420,000",
+      downPaymentReq: "20-25%",
+      propertyTypes: "Single family, multi-family",
+      conversionRate: "35%",
+      campaignLength: "Ongoing",
+      touchPoints: ["REI forums", "Investment calculators", "Portfolio reviews", "Market analysis reports"],
+      currentProgress: "18 active investors, 5 deals in underwriting"
+    }
   },
   {
     id: 6,
@@ -78,49 +128,99 @@ export const campaigns = [
     type: "Lead Discovery",
     status: "completed",
     created: "2024-11-28",
-    leads: 15,
-    description: "Military veterans and active duty seeking VA loan benefits",
-    platforms: ["Military Forums", "Facebook Groups"]
+    leads: 12,
+    description: "Military veterans and active duty seeking VA loan benefits for zero down payment home purchases.",
+    platforms: ["Military Forums", "Facebook Groups"],
+    details: {
+      eligibilityFocus: "Veterans & active duty",
+      loanBenefits: "0% down, no PMI",
+      avgLoanAmount: "$320,000",
+      serviceAreas: "Near military bases",
+      conversionRate: "52%",
+      campaignLength: "8 weeks",
+      touchPoints: ["Military community outreach", "VA benefit education", "Base partnerships", "Veteran referral program"],
+      currentProgress: "Campaign completed - 12 leads, 6 successful closings"
+    }
   },
   {
     id: 7,
-    name: "Construction Loan Prospects",
+    name: "Construction Loan Prospects", 
     type: "Research",
     status: "running",
     created: "2024-12-14",
-    leads: 12,
-    description: "Builders and individuals planning custom home construction",
-    platforms: ["Construction Forums", "LinkedIn"]
+    leads: 8,
+    description: "Builders and individuals planning custom home construction requiring construction-to-permanent loan products.",
+    platforms: ["Construction Forums", "LinkedIn"],
+    details: {
+      loanType: "Construction-to-permanent",
+      avgProjectValue: "$850,000",
+      builderPartners: "Licensed contractors only",
+      timeframe: "12-18 month builds",
+      conversionRate: "40%",
+      campaignLength: "6 months",
+      touchPoints: ["Builder partnerships", "Architect referrals", "Construction loan education", "Timeline planning"],
+      currentProgress: "8 construction projects identified, 3 in planning phase"
+    }
   },
   {
     id: 8,
     name: "FHA Loan Assistance",
     type: "Lead Nurturing",
-    status: "running",
+    status: "running", 
     created: "2024-12-09",
-    leads: 38,
-    description: "Low to moderate income buyers qualifying for FHA programs",
-    platforms: ["Facebook", "Community Groups"]
+    leads: 26,
+    description: "Low to moderate income buyers qualifying for FHA programs with 3.5% down payment options.",
+    platforms: ["Facebook", "Community Groups"],
+    details: {
+      incomeRange: "$35k-75k annually",
+      downPaymentMin: "3.5%",
+      creditScoreMin: "580+",
+      avgLoanAmount: "$285,000",
+      conversionRate: "28%",
+      campaignLength: "4 months",
+      touchPoints: ["FHA education seminars", "Credit repair guidance", "Down payment assistance programs", "First-time buyer classes"],
+      currentProgress: "26 FHA candidates, 9 pre-approvals issued"
+    }
   },
   {
     id: 9,
     name: "Reverse Mortgage Education",
-    type: "Lead Discovery",
+    type: "Lead Discovery", 
     status: "completed",
     created: "2024-11-30",
-    leads: 25,
-    description: "Seniors 62+ exploring reverse mortgage options",
-    platforms: ["AARP Forums", "Senior Groups"]
+    leads: 14,
+    description: "Seniors 62+ exploring reverse mortgage options to supplement retirement income and age in place.",
+    platforms: ["AARP Forums", "Senior Groups"],
+    details: {
+      ageRequirement: "62+ years old",
+      homeEquityMin: "50%+",
+      avgHomeValue: "$485,000",
+      primaryGoal: "Retirement income supplement",
+      conversionRate: "38%",
+      campaignLength: "10 weeks",
+      touchPoints: ["Senior center seminars", "AARP partnerships", "Retirement planning workshops", "Family consultation calls"],
+      currentProgress: "Campaign completed - 14 consultations, 5 reverse mortgages funded"
+    }
   },
   {
     id: 10,
     name: "Rate Alert Subscribers",
     type: "Lead Nurturing",
     status: "running",
-    created: "2024-12-13",
-    leads: 67,
-    description: "Prospects monitoring rate changes for optimal timing",
-    platforms: ["Email Lists", "Mortgage Forums"]
+    created: "2024-12-13", 
+    leads: 30,
+    description: "Prospects monitoring rate changes for optimal timing on purchases and refinancing decisions.",
+    platforms: ["Email Lists", "Mortgage Forums"],
+    details: {
+      subscriberBase: "2,400 active",
+      rateThreshold: "Rate drops ≥0.25%",
+      responseTime: "Within 24 hours",
+      avgLoanAmount: "$425,000",
+      conversionRate: "15%",
+      campaignLength: "Ongoing",
+      touchPoints: ["Rate alert emails", "Market updates", "Timing recommendations", "Fast-track applications"],
+      currentProgress: "30 rate-triggered applications, 12 locks secured"
+    }
   }
 ];
 
