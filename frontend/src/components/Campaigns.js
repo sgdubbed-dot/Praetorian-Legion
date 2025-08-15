@@ -17,11 +17,22 @@ import {
   TrendingUp
 } from 'lucide-react';
 import CampaignDetails from './CampaignDetails';
+import ResurrectionCampaignDetails from './ResurrectionCampaignDetails';
 
 const Campaigns = ({ campaigns }) => {
   const [selectedCampaign, setSelectedCampaign] = useState(null);
 
   if (selectedCampaign) {
+    // Use specialized component for Dead Lead Resurrection campaign
+    if (selectedCampaign.id === 0) {
+      return (
+        <ResurrectionCampaignDetails 
+          campaign={selectedCampaign} 
+          onBack={() => setSelectedCampaign(null)} 
+        />
+      );
+    }
+    
     return (
       <CampaignDetails 
         campaign={selectedCampaign} 
