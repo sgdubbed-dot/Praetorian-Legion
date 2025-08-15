@@ -21,9 +21,11 @@ import ResurrectionCampaignDetails from './ResurrectionCampaignDetails';
 
 const Campaigns = ({ campaigns }) => {
   const [selectedCampaign, setSelectedCampaign] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
 
+  // Render selected campaign details
   if (selectedCampaign) {
-    // Use specialized component for Dead Lead Resurrection campaign
     if (selectedCampaign.id === 0) {
       return (
         <ResurrectionCampaignDetails 
@@ -40,8 +42,6 @@ const Campaigns = ({ campaigns }) => {
       />
     );
   }
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
 
   const getStatusBadge = (status) => {
     switch (status) {
