@@ -179,7 +179,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
 
       {/* Leads List */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {filteredLeads.map((lead) => (
+        {paginatedLeads.map((lead) => (
           <Card key={lead.id} className="hover:shadow-lg transition-shadow cursor-pointer"
                 onClick={() => setSelectedLead(lead)}>
             <CardHeader className="pb-3">
