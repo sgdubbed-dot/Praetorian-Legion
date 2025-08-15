@@ -82,7 +82,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
     }
   };
 
-  const filteredLeads = leads.filter(lead => {
+  const filteredLeads = propsLeads.filter(lead => {
     const matchesSearch = lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          lead.location.toLowerCase().includes(searchTerm.toLowerCase());
@@ -91,12 +91,17 @@ const Leads = ({ leads: propsLeads = leads }) => {
   });
 
   const statusCounts = {
-    hot: leads.filter(l => l.status === 'hot').length,
-    warm: leads.filter(l => l.status === 'warm').length,
-    cold: leads.filter(l => l.status === 'cold').length,
-    dead: leads.filter(l => l.status === 'dead').length,
-    resurrected: leads.filter(l => l.status === 'resurrected').length,
+    hot: propsLeads.filter(l => l.status === 'hot').length,
+    warm: propsLeads.filter(l => l.status === 'warm').length,
+    cold: propsLeads.filter(l => l.status === 'cold').length,
+    dead: propsLeads.filter(l => l.status === 'dead').length,
+    resurrected: propsLeads.filter(l => l.status === 'resurrected').length,
   };
+
+  // Pagination
+  const totalPages = Math.ceil(filteredLeads.length / leadsPerPage);
+  const startIndex = (currentPage - 1) * leadsPerPage;
+  const paginatedLeads = filteredLeads.slice(startIndex, startIndex + leadsPerPage);
 
   return (
     <div className="space-y-6">
