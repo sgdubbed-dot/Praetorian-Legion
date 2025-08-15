@@ -21,6 +21,7 @@ import {
   Calendar,
   TrendingUp
 } from 'lucide-react';
+import LeadDetails from './LeadDetails';
 
 // Extended leads data for demonstration
 const extendedLeads = [
