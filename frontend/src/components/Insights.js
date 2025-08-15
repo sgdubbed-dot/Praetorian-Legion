@@ -232,7 +232,7 @@ const Insights = ({ insights }) => {
               {/* Details */}
               <div>
                 <p className="text-sm font-medium text-slate-800 mb-2">Details</p>
-                <p className="text-sm text-slate-600 leading-relaxed">{insight.details}</p>
+                <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">{insight.details}</p>
               </div>
 
               {/* Action Buttons */}
