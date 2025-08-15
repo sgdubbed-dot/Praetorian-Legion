@@ -8,18 +8,125 @@ export const campaigns = [
     status: "running",
     created: "2024-12-01",
     leads: 103,
-    description: "6-month drip campaign targeting 3,247 dead leads through social engagement and forum outreach. Goal: Resurrect 30% of non-DNC leads with 30% close ratio. Estimated sales potential: $14.6M",
-    platforms: ["Email", "Facebook", "LinkedIn", "Forums"],
+    description: "6-month drip campaign targeting 3,247 dead leads through social engagement and forum outreach. Goal: Resurrect 30% of non-DNC leads with 30% close ratio. Estimated sales potential: $120.4M",
+    platforms: ["Email", "SMS", "Facebook", "LinkedIn", "Forums"],
     details: {
       totalDeadLeads: 3247,
-      nonDncLeads: 2435,
-      targetRevival: "30% (730 leads)",
-      expectedCloses: "219 deals",
-      avgDealSize: "$485,000",
-      estimatedRevenue: "$14.6M",
+      dncLeads: 487,
+      nonDncLeads: 2760,
+      targetEngagementRate: "30%",
+      expectedEngagement: 828,
+      targetCloseRate: "30%",
+      expectedCloses: 248,
+      avgRefinanceAmount: "$485,000",
+      estimatedRevenue: "$120,280,000",
       campaignLength: "6 months",
-      touchPoints: ["Email drip sequence", "Social media engagement", "Forum participation", "Direct outreach"],
-      currentProgress: "22% revival rate (103 leads resurrected so far)"
+      currentProgress: "103 leads resurrected so far (12.4% of target)",
+      objective: "Systematically re-engage 3,247 dead leads through multi-channel approach to resurrect 30% back to active status and close 30% of those for significant revenue recovery.",
+      engagementStrategies: {
+        sms: {
+          frequency: "Weekly",
+          sequences: [
+            {
+              week: 1,
+              message: "Hi [Name], it's [Broker] from [Company]. Mortgage rates have dropped significantly since we last spoke. Would you like an updated rate quote for your situation?",
+              purpose: "Rate alert hook"
+            },
+            {
+              week: 2, 
+              message: "Hi [Name], saw you were interested in [Property Type] financing. New programs available with as little as 3% down. Quick 5-min call to discuss?",
+              purpose: "Program update"
+            },
+            {
+              week: 4,
+              message: "[Name], market conditions have changed dramatically. Many of my past clients are saving $300-500/month with current rates. Worth a quick conversation?",
+              purpose: "Savings emphasis"
+            },
+            {
+              week: 8,
+              message: "Hi [Name], this is my final outreach. If your situation has changed and you'd like mortgage guidance, I'm here to help. Reply STOP to opt out.",
+              purpose: "Final attempt"
+            }
+          ]
+        },
+        email: {
+          frequency: "Bi-weekly", 
+          sequences: [
+            {
+              week: 1,
+              subject: "Rates Drop Alert: Your Refinance Opportunity",
+              content: "Market Update + Personal Rate Quote + Savings Calculator",
+              purpose: "Rate-driven re-engagement"
+            },
+            {
+              week: 3,
+              subject: "New Loan Programs You Qualify For",
+              content: "Program overview + Qualification checklist + Success stories",
+              purpose: "Program awareness"
+            },
+            {
+              week: 5,
+              subject: "Local Market Report: [City] Home Values",
+              content: "Market data + Equity calculator + Cash-out options",
+              purpose: "Market intelligence"
+            },
+            {
+              week: 7,
+              subject: "Client Success Story: $480/Month Savings",
+              content: "Case study + Testimonial + Personalized projection",
+              purpose: "Social proof"
+            },
+            {
+              week: 10,
+              subject: "Final Rate Alert - Limited Time Opportunity", 
+              content: "Urgency-driven offer + Direct calendar link + Opt-out option",
+              purpose: "Last chance conversion"
+            }
+          ]
+        }
+      },
+      keyMetrics: {
+        dncPercentage: "15%",
+        eligibleLeads: 2760,
+        targetEngagement: 828,
+        projectedDeals: 248,
+        revenuePerDeal: "$485,000", 
+        totalRevenuePotential: "$120,280,000",
+        costPerLead: "$12",
+        totalCampaignCost: "$33,120",
+        roi: "363,000%",
+        breakEvenDeals: 1
+      },
+      touchPoints: [
+        "SMS drip sequence (4 messages over 8 weeks)",
+        "Email nurture campaign (5 emails over 10 weeks)", 
+        "Social media engagement on past interactions",
+        "LinkedIn connection requests with personal notes",
+        "Forum participation in communities they frequent",
+        "Retargeting ads on Facebook and Google"
+      ],
+      timeline: [
+        {
+          phase: "Phase 1 (Weeks 1-2)",
+          activities: ["Launch SMS and email sequences", "Social media reconnaissance", "DNC list scrubbing"],
+          target: "Initial 15% engagement rate"
+        },
+        {
+          phase: "Phase 2 (Weeks 3-8)", 
+          activities: ["Continue drip campaigns", "Personal outreach for engaged leads", "Refinement based on response data"],
+          target: "Achieve 25% cumulative engagement"
+        },
+        {
+          phase: "Phase 3 (Weeks 9-16)",
+          activities: ["Intensified follow-up for warm leads", "Final sequence deployment", "Conversion optimization"],
+          target: "Hit 30% engagement goal, 20% close rate"
+        },
+        {
+          phase: "Phase 4 (Weeks 17-24)",
+          activities: ["Relationship nurturing", "Closing process optimization", "Campaign results analysis"], 
+          target: "Achieve 30% close rate target"
+        }
+      ]
     }
   },
   {
