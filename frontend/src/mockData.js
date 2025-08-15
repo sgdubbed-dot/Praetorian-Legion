@@ -28,7 +28,7 @@ export const campaigns = [
     type: "Lead Discovery",
     status: "running",
     created: "2024-12-15",
-    leads: 35,
+    leads: 32,
     description: "Target millennials and Gen-Z looking to purchase their first home with FHA loan products and down payment assistance programs.",
     platforms: ["Facebook", "Instagram", "Reddit"],
     details: {
