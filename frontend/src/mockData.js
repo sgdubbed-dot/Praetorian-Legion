@@ -208,7 +208,7 @@ export const campaigns = [
     type: "Lead Nurturing",
     status: "running",
     created: "2024-12-13", 
-    leads: 30,
+    leads: 22,
     description: "Prospects monitoring rate changes for optimal timing on purchases and refinancing decisions.",
     platforms: ["Email Lists", "Mortgage Forums"],
     details: {
