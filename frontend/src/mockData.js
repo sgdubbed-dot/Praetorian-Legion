@@ -371,7 +371,7 @@ export const kpis = {
   warmLeads: 89,
   coldLeads: 156,
   deadLeads: 3247,
-  resurrectedLeads: 162,
+  resurrectedLeads: 12,
   closedDeals: 74,
   potentialSalesValue: "$24,680,000",
   actualSales: "$5,920,000",
