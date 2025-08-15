@@ -370,7 +370,7 @@ const Leads = ({ leads = extendedLeads }) => {
 
               {/* Notes */}
               <div className="pt-2 border-t">
-                <p className="text-sm text-slate-700 italic">"{lead.notes}"</p>
+                <p className="text-sm text-slate-700 italic line-clamp-2">"{lead.notes}"</p>
                 <p className="text-xs text-slate-500 mt-1">Last contact: {lead.lastContact}</p>
               </div>
 
