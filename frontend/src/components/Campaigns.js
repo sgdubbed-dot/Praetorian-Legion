@@ -16,8 +16,19 @@ import {
   Target,
   TrendingUp
 } from 'lucide-react';
+import CampaignDetails from './CampaignDetails';
 
 const Campaigns = ({ campaigns }) => {
+  const [selectedCampaign, setSelectedCampaign] = useState(null);
+
+  if (selectedCampaign) {
+    return (
+      <CampaignDetails 
+        campaign={selectedCampaign} 
+        onBack={() => setSelectedCampaign(null)} 
+      />
+    );
+  }
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
