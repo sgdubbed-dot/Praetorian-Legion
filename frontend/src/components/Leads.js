@@ -315,7 +315,7 @@ const Leads = ({ leads: propsLeads = leads }) => {
         </Card>
       )}
 
-      {filteredLeads.length === 0 && (
+      {paginatedLeads.length === 0 && filteredLeads.length === 0 && (
         <Card>
           <CardContent className="p-12 text-center">
             <Search className="w-12 h-12 text-slate-400 mx-auto mb-4" />
