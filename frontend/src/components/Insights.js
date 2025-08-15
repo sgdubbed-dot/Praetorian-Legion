@@ -26,6 +26,15 @@ const Insights = ({ insights }) => {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [selectedInsight, setSelectedInsight] = useState(null);
 
+  if (selectedInsight) {
+    return (
+      <InsightReport 
+        insight={selectedInsight} 
+        onBack={() => setSelectedInsight(null)} 
+      />
+    );
+  }
+
   const getCategoryIcon = (category) => {
     switch (category.toLowerCase()) {
       case 'demographics':
