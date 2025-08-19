@@ -383,39 +383,7 @@ const Insights = ({ insights }) => {
         </Card>
       )}
 
-      {/* Insights Overview */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Insights Categories Overview</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {categories.map((category) => {
-              const categoryInsights = insights.filter(insight => insight.category === category);
-              const recentCount = categoryInsights.filter(insight => {
-                const insightDate = new Date(insight.date);
-                const weekAgo = new Date();
-                weekAgo.setDate(weekAgo.getDate() - 7);
-                return insightDate >= weekAgo;
-              }).length;
-              
-              return (
-                <div key={category} className="text-center p-6 bg-slate-50 rounded-lg border border-slate-100">
-                  <div className="flex justify-center mb-3">
-                    {getCategoryIcon(category)}
-                  </div>
-                  <h3 className="font-semibold text-slate-900 mb-2">{category}</h3>
-                  <p className="text-2xl font-bold text-blue-600 mb-1">{categoryInsights.length}</p>
-                  <p className="text-sm text-slate-600">Total Reports</p>
-                  {recentCount > 0 && (
-                    <p className="text-xs text-green-600 mt-1">+{recentCount} this week</p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </CardContent>
-      </Card>
+
     </div>
   );
 };
