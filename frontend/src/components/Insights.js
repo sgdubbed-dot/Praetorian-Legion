@@ -154,49 +154,78 @@ const Insights = ({ insights }) => {
       <Card>
         <CardContent className="p-6">
           <div className="flex flex-col sm:flex-row gap-4 mb-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-              <Input
-                placeholder="Search insights by title, summary, or details..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
             <div className="flex gap-2 flex-wrap">
               <Button
                 variant={categoryFilter === 'all' ? 'default' : 'outline'}
                 onClick={() => setCategoryFilter('all')}
                 size="sm"
+                className="flex flex-col items-center h-auto py-3"
               >
-                All
+                <span>All</span>
               </Button>
-              {categories.map((category) => (
+              <div className="grid grid-cols-3 gap-2">
                 <Button
-                  key={category}
-                  variant={categoryFilter === category ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter(category)}
+                  variant={categoryFilter === 'Demographics' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Demographics')}
                   size="sm"
-                  className="flex items-center space-x-1"
+                  className="flex flex-col items-center h-auto py-3"
                 >
-                  {getCategoryIcon(category)}
-                  <span>{category}</span>
+                  <Users className="w-4 h-4 mb-1" />
+                  <span>Demographics</span>
+                  <span className="text-xs mt-1">1</span>
                 </Button>
-              ))}
+                <Button
+                  variant={categoryFilter === 'Market Trends' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Market Trends')}
+                  size="sm"
+                  className="flex flex-col items-center h-auto py-3"
+                >
+                  <TrendingUp className="w-4 h-4 mb-1" />
+                  <span>Market Trends</span>
+                  <span className="text-xs mt-1">1</span>
+                </Button>
+                <Button
+                  variant={categoryFilter === 'Channel Analysis' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Channel Analysis')}
+                  size="sm"
+                  className="flex flex-col items-center h-auto py-3"
+                >
+                  <BarChart3 className="w-4 h-4 mb-1" />
+                  <span>Channel Analysis</span>
+                  <span className="text-xs mt-1">1</span>
+                </Button>
+                <Button
+                  variant={categoryFilter === 'Competition' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Competition')}
+                  size="sm"
+                  className="flex flex-col items-center h-auto py-3"
+                >
+                  <Target className="w-4 h-4 mb-1" />
+                  <span>Competition</span>
+                  <span className="text-xs mt-1">1</span>
+                </Button>
+                <Button
+                  variant={categoryFilter === 'Seasonality' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Seasonality')}
+                  size="sm"
+                  className="flex flex-col items-center h-auto py-3"
+                >
+                  <Calendar className="w-4 h-4 mb-1" />
+                  <span>Seasonality</span>
+                  <span className="text-xs mt-1">1</span>
+                </Button>
+                <Button
+                  variant={categoryFilter === 'Geographic' ? 'default' : 'outline'}
+                  onClick={() => setCategoryFilter('Geographic')}
+                  size="sm"
+                  className="flex flex-col items-center h-auto py-3"
+                >
+                  <Globe className="w-4 h-4 mb-1" />
+                  <span>Geographic</span>
+                  <span className="text-xs mt-1">1</span>
+                </Button>
+              </div>
             </div>
-          </div>
-
-          {/* Category Overview */}
-          <div className="flex flex-wrap gap-2 pt-4 border-t">
-            {categories.map((category) => {
-              const count = insights.filter(insight => insight.category === category).length;
-              return (
-                <Badge key={category} variant="outline" className="flex items-center space-x-1">
-                  {getCategoryIcon(category)}
-                  <span>{category}: {count}</span>
-                </Badge>
-              );
-            })}
           </div>
         </CardContent>
       </Card>
