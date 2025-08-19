@@ -65,39 +65,66 @@ const Dashboard = () => {
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid grid-cols-9 w-full mb-8 bg-white/50 backdrop-blur-sm border shadow-sm">
-            <TabsTrigger value="campaign-control" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="campaign-control" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <MessageSquare className="w-4 h-4" />
               <span>Campaign Control</span>
             </TabsTrigger>
-            <TabsTrigger value="campaigns" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="campaigns" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Target className="w-4 h-4" />
               <span>Campaigns</span>
             </TabsTrigger>
-            <TabsTrigger value="leads" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="leads" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Users className="w-4 h-4" />
               <span>Leads</span>
             </TabsTrigger>
-            <TabsTrigger value="forums" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="forums" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <MessageCircle className="w-4 h-4" />
               <span>Forums</span>
             </TabsTrigger>
-            <TabsTrigger value="agents" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="agents" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Bot className="w-4 h-4" />
               <span>Agents</span>
             </TabsTrigger>
-            <TabsTrigger value="kpis" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="kpis" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <BarChart3 className="w-4 h-4" />
               <span>KPIs</span>
             </TabsTrigger>
-            <TabsTrigger value="insights" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="insights" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Lightbulb className="w-4 h-4" />
               <span>Insights</span>
             </TabsTrigger>
-            <TabsTrigger value="agenda" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="agenda" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Calendar className="w-4 h-4" />
               <span>Agenda</span>
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center space-x-2">
+            <TabsTrigger 
+              value="settings" 
+              className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
+            >
               <Settings className="w-4 h-4" />
               <span>Settings</span>
             </TabsTrigger>
