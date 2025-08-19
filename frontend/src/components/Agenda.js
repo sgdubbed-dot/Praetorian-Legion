@@ -225,6 +225,61 @@ const Agenda = () => {
 
   return (
     <div className="space-y-6">
+      {/* Chief of Staff Chat - Moved to Top */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <User className="w-5 h-5 text-blue-600" />
+            <span>Chief of Staff AI</span>
+            <Badge variant="secondary">
+              Online
+            </Badge>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col h-96">
+          <ScrollArea className="flex-1 pr-4 mb-4">
+            <div className="space-y-4">
+              {messages.map((message, index) => (
+                <div
+                  key={index}
+                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-[80%] rounded-lg px-4 py-3 ${
+                      message.type === 'user'
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-slate-100 text-slate-800'
+                    }`}
+                  >
+                    <div className="whitespace-pre-line">{message.content}</div>
+                    <div
+                      className={`text-xs mt-2 ${
+                        message.type === 'user' ? 'text-blue-100' : 'text-slate-500'
+                      }`}
+                    >
+                      {message.timestamp}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollArea>
+
+          <div className="flex space-x-2">
+            <Input
+              placeholder="Ask your Chief of Staff anything..."
+              value={inputMessage}
+              onChange={(e) => setInputMessage(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+              className="flex-1"
+            />
+            <Button onClick={handleSendMessage} className="px-4">
+              <Send className="w-4 h-4" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Communication Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-3">
