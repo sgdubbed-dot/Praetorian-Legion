@@ -162,9 +162,15 @@ const Insights = ({ insights }) => {
                 variant={categoryFilter === 'all' ? 'default' : 'outline'}
                 onClick={() => setCategoryFilter('all')}
                 size="sm"
-                className="flex flex-col items-center h-auto py-3 font-sans"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'all' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
               >
-                <span className="text-slate-900">All</span>
+                <span className={`text-lg font-bold ${
+                  categoryFilter === 'all' ? 'text-white' : 'text-slate-900'
+                }`}>All</span>
               </Button>
               <div className="grid grid-cols-3 gap-2">
                 <Button
