@@ -260,7 +260,7 @@ const Agents = ({ agents }) => {
           <CardTitle>Agent Specializations</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div className="text-center p-6 bg-purple-50 rounded-lg border border-purple-100">
               <Search className="w-8 h-8 text-purple-600 mx-auto mb-3" />
               <h3 className="font-semibold text-purple-900">Market Research</h3>
@@ -283,6 +283,12 @@ const Agents = ({ agents }) => {
               <CheckCircle className="w-8 h-8 text-orange-600 mx-auto mb-3" />
               <h3 className="font-semibold text-orange-900">Lead Closing</h3>
               <p className="text-sm text-orange-700 mt-1">Converting leads to customers</p>
+            </div>
+
+            <div className="text-center p-6 bg-indigo-50 rounded-lg border border-indigo-100">
+              <Bot className="w-8 h-8 text-indigo-600 mx-auto mb-3" />
+              <h3 className="font-semibold text-indigo-900">Chief of Staff</h3>
+              <p className="text-sm text-indigo-700 mt-1">Administrative & task management</p>
             </div>
           </div>
         </CardContent>
