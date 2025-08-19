@@ -26,8 +26,8 @@ const CampaignControl = () => {
   const [inputMessage, setInputMessage] = useState('');
 
   const quickActions = [
-    { text: 'Create First-Time Buyer Campaign', icon: Users },
-    { text: 'Refinance Opportunity Campaign', icon: TrendingUp },
+    { text: 'First-Time Buyers', icon: Users },
+    { text: 'Refinance Opportunities', icon: TrendingUp },
     { text: 'Jumbo Mortgage Campaign', icon: Target },
     { text: 'Market Research Campaign', icon: Lightbulb }
   ];
