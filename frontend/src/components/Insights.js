@@ -183,13 +183,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <Users className={`w-4 h-4 mb-1 ${
+                  <Users className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
                   }`} />
-                  <span className={categoryFilter === 'Demographics' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Demographics' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Demographics
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
                   }`}>
                     1
@@ -205,13 +207,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <TrendingUp className={`w-4 h-4 mb-1 ${
+                  <TrendingUp className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
                   }`} />
-                  <span className={categoryFilter === 'Market Trends' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Market Trends' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Market Trends
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
                   }`}>
                     1
@@ -227,13 +231,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <BarChart3 className={`w-4 h-4 mb-1 ${
+                  <BarChart3 className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
                   }`} />
-                  <span className={categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Channel Analysis
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
                   }`}>
                     1
@@ -249,13 +255,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <Target className={`w-4 h-4 mb-1 ${
+                  <Target className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
                   }`} />
-                  <span className={categoryFilter === 'Competition' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Competition' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Competition
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
                   }`}>
                     1
@@ -271,13 +279,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <Calendar className={`w-4 h-4 mb-1 ${
+                  <Calendar className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
                   }`} />
-                  <span className={categoryFilter === 'Seasonality' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Seasonality' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Seasonality
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
                   }`}>
                     1
@@ -293,13 +303,15 @@ const Insights = ({ insights }) => {
                       : 'hover:bg-blue-50'
                   }`}
                 >
-                  <Globe className={`w-4 h-4 mb-1 ${
+                  <Globe className={`w-6 h-6 mb-1 ${
                     categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
                   }`} />
-                  <span className={categoryFilter === 'Geographic' ? 'text-white' : 'text-slate-900'}>
+                  <span className={`text-base font-bold ${
+                    categoryFilter === 'Geographic' ? 'text-white' : 'text-slate-900'
+                  }`}>
                     Geographic
                   </span>
-                  <span className={`text-xs mt-1 font-semibold ${
+                  <span className={`text-sm mt-1 font-bold ${
                     categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
                   }`}>
                     1
