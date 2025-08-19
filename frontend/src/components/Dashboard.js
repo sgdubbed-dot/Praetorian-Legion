@@ -64,7 +64,7 @@ const Dashboard = () => {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid grid-cols-8 w-full mb-8 bg-white/50 backdrop-blur-sm border shadow-sm">
+          <TabsList className="grid grid-cols-9 w-full mb-8 bg-white/50 backdrop-blur-sm border shadow-sm">
             <TabsTrigger value="campaign-control" className="flex items-center space-x-2">
               <MessageSquare className="w-4 h-4" />
               <span>Campaign Control</span>
@@ -92,6 +92,10 @@ const Dashboard = () => {
             <TabsTrigger value="insights" className="flex items-center space-x-2">
               <Lightbulb className="w-4 h-4" />
               <span>Insights</span>
+            </TabsTrigger>
+            <TabsTrigger value="agenda" className="flex items-center space-x-2">
+              <Calendar className="w-4 h-4" />
+              <span>Agenda</span>
             </TabsTrigger>
             <TabsTrigger value="settings" className="flex items-center space-x-2">
               <Settings className="w-4 h-4" />
