@@ -370,6 +370,15 @@ export const agents = [
     tasksCompleted: 78,
     successRate: "96%",
     lastActive: "15 minutes ago"
+  },
+  {
+    id: 5,
+    name: "Chief of Staff Agent",
+    status: "active",
+    activity: "Managing daily agenda and prioritizing communications",
+    tasksCompleted: 342,
+    successRate: "98%",
+    lastActive: "30 seconds ago"
   }
 ];
 
