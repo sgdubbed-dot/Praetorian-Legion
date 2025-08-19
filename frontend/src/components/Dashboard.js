@@ -20,7 +20,8 @@ import {
   CheckCircle,
   Clock,
   Pause,
-  AlertCircle
+  AlertCircle,
+  Calendar
 } from 'lucide-react';
 import { campaigns, agents, kpis, insights, forums, settings } from '../mockData';
 import { leads } from '../leadsData';
@@ -31,6 +32,7 @@ import Forums from './Forums';
 import Agents from './Agents';
 import KPIs from './KPIs';
 import Insights from './Insights';
+import Agenda from './Agenda';
 import SettingsTab from './SettingsTab';
 
 const Dashboard = () => {
