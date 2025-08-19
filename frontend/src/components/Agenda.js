@@ -426,7 +426,7 @@ const Agenda = () => {
         </div>
       </div>
 
-      {/* Tasks and Chief of Staff */}
+      {/* Tasks and Communication Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Prioritized Tasks */}
         <Card>
@@ -468,57 +468,53 @@ const Agenda = () => {
           </CardContent>
         </Card>
 
-        {/* Chief of Staff Chat */}
+        {/* Communication Stats - Moved from top */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <User className="w-5 h-5 text-blue-600" />
-              <span>Chief of Staff AI</span>
-              <Badge variant="secondary">
-                Online
-              </Badge>
-            </CardTitle>
+            <CardTitle>Communication Stats</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col h-96">
-            <ScrollArea className="flex-1 pr-4 mb-4">
-              <div className="space-y-4">
-                {messages.map((message, index) => (
-                  <div
-                    key={index}
-                    className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-[80%] rounded-lg px-4 py-3 ${
-                        message.type === 'user'
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-slate-100 text-slate-800'
-                      }`}
-                    >
-                      <div className="whitespace-pre-line">{message.content}</div>
-                      <div
-                        className={`text-xs mt-2 ${
-                          message.type === 'user' ? 'text-blue-100' : 'text-slate-500'
-                        }`}
-                      >
-                        {message.timestamp}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 gap-3">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-2">
+                  <Mail className="w-4 h-4 text-blue-600" />
+                  <span className="text-sm">Emails</span>
+                </div>
+                <span className="font-semibold">{totalCommunications.emails}</span>
               </div>
-            </ScrollArea>
-
-            <div className="flex space-x-2">
-              <Input
-                placeholder="Ask your Chief of Staff anything..."
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                className="flex-1"
-              />
-              <Button onClick={handleSendMessage} className="px-4">
-                <Send className="w-4 h-4" />
-              </Button>
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-2">
+                  <MessageSquare className="w-4 h-4 text-green-600" />
+                  <span className="text-sm">Texts</span>
+                </div>
+                <span className="font-semibold">{totalCommunications.texts}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-2">
+                  <Phone className="w-4 h-4 text-purple-600" />
+                  <span className="text-sm">Voicemails</span>
+                </div>
+                <span className="font-semibold">{totalCommunications.voicemails}</span>
+              </div>
+            </div>
+            
+            <div className="border-t pt-4 space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-red-700">High Priority</span>
+                <span className="font-semibold text-red-700">{totalCommunications.high}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-orange-700">Medium Priority</span>
+                <span className="font-semibold text-orange-700">{totalCommunications.medium}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-blue-700">Low Priority</span>
+                <span className="font-semibold text-blue-700">{totalCommunications.low}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-slate-600">Junk</span>
+                <span className="font-semibold text-slate-600">{totalCommunications.junk}</span>
+              </div>
             </div>
           </CardContent>
         </Card>
