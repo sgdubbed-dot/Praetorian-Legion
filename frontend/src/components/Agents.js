@@ -59,6 +59,8 @@ const Agents = ({ agents }) => {
       return <Users className="w-5 h-5 text-green-600" />;
     } else if (name.toLowerCase().includes('closing')) {
       return <CheckCircle className="w-5 h-5 text-orange-600" />;
+    } else if (name.toLowerCase().includes('chief of staff')) {
+      return <Bot className="w-5 h-5 text-indigo-600" />;
     }
     return <Bot className="w-5 h-5 text-slate-600" />;
   };
