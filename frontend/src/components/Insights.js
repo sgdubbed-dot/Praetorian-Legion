@@ -168,61 +168,61 @@ const Insights = ({ insights }) => {
                   variant={categoryFilter === 'Demographics' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Demographics')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <Users className="w-4 h-4 mb-1" />
-                  <span>Demographics</span>
-                  <span className="text-xs mt-1">1</span>
+                  <Users className="w-4 h-4 mb-1 text-blue-600" />
+                  <span className="text-slate-900">Demographics</span>
+                  <span className="text-xs mt-1 font-semibold text-blue-600">1</span>
                 </Button>
                 <Button
                   variant={categoryFilter === 'Market Trends' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Market Trends')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <TrendingUp className="w-4 h-4 mb-1" />
-                  <span>Market Trends</span>
-                  <span className="text-xs mt-1">1</span>
+                  <TrendingUp className="w-4 h-4 mb-1 text-green-600" />
+                  <span className="text-slate-900">Market Trends</span>
+                  <span className="text-xs mt-1 font-semibold text-green-600">1</span>
                 </Button>
                 <Button
                   variant={categoryFilter === 'Channel Analysis' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Channel Analysis')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <BarChart3 className="w-4 h-4 mb-1" />
-                  <span>Channel Analysis</span>
-                  <span className="text-xs mt-1">1</span>
+                  <BarChart3 className="w-4 h-4 mb-1 text-purple-600" />
+                  <span className="text-slate-900">Channel Analysis</span>
+                  <span className="text-xs mt-1 font-semibold text-purple-600">1</span>
                 </Button>
                 <Button
                   variant={categoryFilter === 'Competition' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Competition')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <Target className="w-4 h-4 mb-1" />
-                  <span>Competition</span>
-                  <span className="text-xs mt-1">1</span>
+                  <Target className="w-4 h-4 mb-1 text-red-600" />
+                  <span className="text-slate-900">Competition</span>
+                  <span className="text-xs mt-1 font-semibold text-red-600">1</span>
                 </Button>
                 <Button
                   variant={categoryFilter === 'Seasonality' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Seasonality')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <Calendar className="w-4 h-4 mb-1" />
-                  <span>Seasonality</span>
-                  <span className="text-xs mt-1">1</span>
+                  <Calendar className="w-4 h-4 mb-1 text-orange-600" />
+                  <span className="text-slate-900">Seasonality</span>
+                  <span className="text-xs mt-1 font-semibold text-orange-600">1</span>
                 </Button>
                 <Button
                   variant={categoryFilter === 'Geographic' ? 'default' : 'outline'}
                   onClick={() => setCategoryFilter('Geographic')}
                   size="sm"
-                  className="flex flex-col items-center h-auto py-3"
+                  className="flex flex-col items-center h-auto py-3 font-sans"
                 >
-                  <Globe className="w-4 h-4 mb-1" />
-                  <span>Geographic</span>
-                  <span className="text-xs mt-1">1</span>
+                  <Globe className="w-4 h-4 mb-1 text-teal-600" />
+                  <span className="text-slate-900">Geographic</span>
+                  <span className="text-xs mt-1 font-semibold text-teal-600">1</span>
                 </Button>
               </div>
             </div>
