@@ -131,6 +131,10 @@ const Dashboard = () => {
             <Insights insights={insights} />
           </TabsContent>
 
+          <TabsContent value="agenda">
+            <Agenda />
+          </TabsContent>
+
           <TabsContent value="settings">
             <SettingsTab settings={settings} />
           </TabsContent>
