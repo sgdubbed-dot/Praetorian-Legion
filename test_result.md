@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Fix Insights page styling issues: remove duplicate 'Insights Categories Overview' section, fix All button color to blue, increase font sizes and make them bold for all category buttons including icons and counts"
+user_problem_statement: "Fix Insights page styling issues and Campaign Control tab active state: remove duplicate 'Insights Categories Overview' section, fix All button color to blue, increase font sizes and make them bold for all category buttons including icons and counts. Make Campaign Control tab button blue when selected/active, and remove blue when other tabs are selected."
 
 frontend:
   - task: "Fix Insights page duplicate section and styling"
@@ -116,6 +116,18 @@ frontend:
         - working: true
           agent: "main"
           comment: "Successfully removed duplicate 'Insights Categories Overview' section (lines 387-419), fixed All button to use blue styling when selected, increased font size to text-base and made bold for all category buttons, increased icon size to w-6 h-6, and made count numbers bold (text-sm font-bold). All styling issues resolved."
+
+  - task: "Fix Campaign Control tab active state styling"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/Dashboard.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Successfully added blue active state styling to all TabsTrigger components using data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg. Campaign Control tab is now blue by default on app load, and switches blue state correctly when other tabs are selected. All tabs have proper active/inactive visual states."
 
 metadata:
   created_by: "main_agent"
