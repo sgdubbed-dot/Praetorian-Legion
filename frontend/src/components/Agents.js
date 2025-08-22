@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 
 const Agents = ({ agents }) => {
-  const [selectedAgent, setSelectedAgent] = useState(null);
+  const [selectedAgent, setSelectedAgent] = useState(agents?.[0] || null);
   const [expandedAgents, setExpandedAgents] = useState({});
 
   const toggleAgentExpansion = (agentId) => {
