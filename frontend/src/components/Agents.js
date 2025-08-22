@@ -16,7 +16,10 @@ import {
   FileText,
   Play,
   Settings,
-  BarChart3
+  BarChart3,
+  Shield,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 
 const Agents = ({ agents }) => {
