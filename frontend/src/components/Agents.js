@@ -194,75 +194,91 @@ const Agents = ({ agents }) => {
                     <p className="text-sm text-slate-600 mt-1">AI Agent</p>
                   </div>
                 </div>
-                {getStatusBadge(agent.status)}
+                <div className="flex items-center space-x-2">
+                  {getStatusBadge(agent.status)}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => toggleAgentExpansion(agent.id)}
+                    className="p-1 h-auto"
+                  >
+                    {expandedAgents[agent.id] ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                  </Button>
+                </div>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Current Activity */}
-              <div className="p-3 bg-blue-50 rounded-lg border border-blue-100">
-                <p className="text-sm font-medium text-blue-800 mb-1">Current Activity</p>
-                <p className="text-sm text-blue-700">{agent.activity}</p>
-              </div>
-
-              {/* Performance Metrics */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="text-center p-3 bg-slate-50 rounded-lg">
-                  <p className="text-2xl font-bold text-slate-900">{agent.tasksCompleted}</p>
-                  <p className="text-sm text-slate-600">Tasks Completed</p>
+            {expandedAgents[agent.id] && (
+              <CardContent className="space-y-4">
+                {/* Current Activity */}
+                <div className="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                  <p className="text-sm font-medium text-blue-800 mb-1">Current Activity</p>
+                  <p className="text-sm text-blue-700">{agent.activity}</p>
                 </div>
-                <div className="text-center p-3 bg-slate-50 rounded-lg">
-                  <p className={`text-2xl font-bold ${getSuccessRateColor(agent.successRate)}`}>
-                    {agent.successRate}
-                  </p>
-                  <p className="text-sm text-slate-600">Success Rate</p>
+
+                {/* Performance Metrics */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-slate-50 rounded-lg">
+                    <p className="text-2xl font-bold text-slate-900">{agent.tasksCompleted}</p>
+                    <p className="text-sm text-slate-600">Tasks Completed</p>
+                  </div>
+                  <div className="text-center p-3 bg-slate-50 rounded-lg">
+                    <p className={`text-2xl font-bold ${getSuccessRateColor(agent.successRate)}`}>
+                      {agent.successRate}
+                    </p>
+                    <p className="text-sm text-slate-600">Success Rate</p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Success Rate Progress */}
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm text-slate-600">Performance</span>
-                  <span className={`text-sm font-medium ${getSuccessRateColor(agent.successRate)}`}>
-                    {agent.successRate}
-                  </span>
+                {/* Success Rate Progress */}
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-sm text-slate-600">Performance</span>
+                    <span className={`text-sm font-medium ${getSuccessRateColor(agent.successRate)}`}>
+                      {agent.successRate}
+                    </span>
+                  </div>
+                  <Progress value={getSuccessRateProgress(agent.successRate)} className="h-3" />
                 </div>
-                <Progress value={getSuccessRateProgress(agent.successRate)} className="h-3" />
-              </div>
 
-              {/* Last Activity */}
-              <div className="flex items-center justify-between text-sm pt-2 border-t">
-                <span className="text-slate-600">Last Active</span>
-                <span className="font-medium">{agent.lastActive}</span>
-              </div>
+                {/* Last Activity */}
+                <div className="flex items-center justify-between text-sm pt-2 border-t">
+                  <span className="text-slate-600">Last Active</span>
+                  <span className="font-medium">{agent.lastActive}</span>
+                </div>
 
-              {/* Action Buttons */}
-              <div className="flex gap-2 pt-4">
-                <Button 
-                  size="sm" 
-                  variant={agent.status === 'active' ? 'outline' : 'default'}
-                  className="flex-1"
-                >
-                  {agent.status === 'active' ? (
-                    <>
-                      <Pause className="w-4 h-4 mr-2" />
-                      Pause
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-4 h-4 mr-2" />
-                      Start
-                    </>
-                  )}
-                </Button>
-                <Button variant="outline" size="sm" className="flex-1">
-                  <BarChart3 className="w-4 h-4 mr-2" />
-                  Analytics
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Settings className="w-4 h-4" />
-                </Button>
-              </div>
-            </CardContent>
+                {/* Action Buttons */}
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    size="sm" 
+                    variant={agent.status === 'active' ? 'outline' : 'default'}
+                    className="flex-1"
+                  >
+                    {agent.status === 'active' ? (
+                      <>
+                        <Pause className="w-4 h-4 mr-2" />
+                        Pause
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-4 h-4 mr-2" />
+                        Start
+                      </>
+                    )}
+                  </Button>
+                  <Button variant="outline" size="sm" className="flex-1">
+                    <BarChart3 className="w-4 h-4 mr-2" />
+                    Analytics
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Settings className="w-4 h-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            )}
           </Card>
         ))}
       </div>
