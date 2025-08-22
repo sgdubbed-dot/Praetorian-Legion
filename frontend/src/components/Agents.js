@@ -33,6 +33,10 @@ const Agents = ({ agents }) => {
     }));
   };
 
+  const handleAgentSelect = (agent) => {
+    setSelectedAgent(agent);
+  };
+
   const getStatusBadge = (status) => {
     switch (status.toLowerCase()) {
       case 'active':
