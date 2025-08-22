@@ -379,6 +379,15 @@ export const agents = [
     tasksCompleted: 342,
     successRate: "98%",
     lastActive: "30 seconds ago"
+  },
+  {
+    id: 6,
+    name: "Compliance and Enforcement Agent",
+    status: "active",
+    activity: "Monitoring federal loan regulations and social media platform terms",
+    tasksCompleted: 127,
+    successRate: "89%",
+    lastActive: "3 minutes ago"
   }
 ];
 
