@@ -24,6 +24,14 @@ import {
 
 const Agents = ({ agents }) => {
   const [selectedAgent, setSelectedAgent] = useState(null);
+  const [expandedAgents, setExpandedAgents] = useState({});
+
+  const toggleAgentExpansion = (agentId) => {
+    setExpandedAgents(prev => ({
+      ...prev,
+      [agentId]: !prev[agentId]
+    }));
+  };
 
   const getStatusBadge = (status) => {
     switch (status.toLowerCase()) {
