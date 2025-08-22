@@ -129,7 +129,7 @@ frontend:
           agent: "main"
           comment: "Successfully added blue active state styling to all TabsTrigger components using data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg. Campaign Control tab is now blue by default on app load, and switches blue state correctly when other tabs are selected. All tabs have proper active/inactive visual states."
 
-  - task: "Restructure Agents page with two-column layout and detailed activities"
+  - task: "Fix Agents page button layout and pre-selection issues"
     implemented: true
     working: true
     file: "/app/frontend/src/components/Agents.js, /app/frontend/src/mockData.js"
@@ -139,7 +139,7 @@ frontend:
     status_history:
         - working: true
           agent: "main"
-          comment: "Completely restructured Agents page with two-column layout: Left column shows vertical agent list (button-style), right column shows Agent Activity display. Removed Agent Performance Overview and Agent Specializations sections. Replaced 'AI Agent' text with agent descriptions and purposes. Added detailed activities (3-5 per agent) to mockData.js. Implemented agent selection with blue highlighting. All agents collapsed by default. Agent Activity box updates dynamically when agents are clicked. All functionality working perfectly with proper state management."
+          comment: "Fixed critical bugs in agent button layout: Restored missing agent information (status badges, short 1-3 word descriptions, tasks count and success rate metrics). Fixed pre-selection to automatically select first agent on page load so activity window shows content by default. Corrected button layout to fit all information properly while maintaining collapsible functionality. Updated mockData.js with proper short descriptions like 'Market Analysis', 'Lead Identification', 'Relationship Building', etc. All functionality now working as originally requested."
 
 metadata:
   created_by: "main_agent"
