@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Fix Insights page styling issues and Campaign Control tab active state: remove duplicate 'Insights Categories Overview' section, fix All button color to blue, increase font sizes and make them bold for all category buttons including icons and counts. Make Campaign Control tab button blue when selected/active, and remove blue when other tabs are selected."
+user_problem_statement: "Fix Insights page styling issues and Campaign Control tab active state, and add Compliance and Enforcement Agent with collapsible functionality: remove duplicate 'Insights Categories Overview' section, fix All button color to blue, increase font sizes and make them bold for all category buttons including icons and counts. Make Campaign Control tab button blue when selected/active, and remove blue when other tabs are selected. Add new Compliance and Enforcement Agent that seeks out government regulations regarding loans and terms of service social media platforms. Add expand/collapse icons to all agent sections with all agents collapsed by default."
 
 frontend:
   - task: "Fix Insights page duplicate section and styling"
@@ -128,6 +128,18 @@ frontend:
         - working: true
           agent: "main"
           comment: "Successfully added blue active state styling to all TabsTrigger components using data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg. Campaign Control tab is now blue by default on app load, and switches blue state correctly when other tabs are selected. All tabs have proper active/inactive visual states."
+
+  - task: "Add Compliance and Enforcement Agent with collapsible functionality"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/Agents.js, /app/frontend/src/mockData.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Successfully added new Compliance and Enforcement Agent to mockData.js with proper activity description 'Monitoring federal loan regulations and social media platform terms', 89% success rate, and active status. Updated Agents.js component to include collapsible functionality with ChevronUp/ChevronDown icons, expandedAgents state management, and all agents collapsed by default. Added Shield icon for compliance agent and updated Agent Specializations section to include 6 agents in grid layout. All functionality working correctly with proper expand/collapse behavior."
 
 metadata:
   created_by: "main_agent"
