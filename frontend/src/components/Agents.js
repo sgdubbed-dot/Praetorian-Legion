@@ -289,7 +289,7 @@ const Agents = ({ agents }) => {
           <CardTitle>Agent Specializations</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
             <div className="text-center p-6 bg-purple-50 rounded-lg border border-purple-100">
               <Search className="w-8 h-8 text-purple-600 mx-auto mb-3" />
               <h3 className="font-semibold text-purple-900">Market Research</h3>
@@ -318,6 +318,12 @@ const Agents = ({ agents }) => {
               <Bot className="w-8 h-8 text-indigo-600 mx-auto mb-3" />
               <h3 className="font-semibold text-indigo-900">Chief of Staff</h3>
               <p className="text-sm text-indigo-700 mt-1">Administrative & task management</p>
+            </div>
+
+            <div className="text-center p-6 bg-red-50 rounded-lg border border-red-100">
+              <Shield className="w-8 h-8 text-red-600 mx-auto mb-3" />
+              <h3 className="font-semibold text-red-900">Compliance</h3>
+              <p className="text-sm text-red-700 mt-1">Regulatory monitoring & enforcement</p>
             </div>
           </div>
         </CardContent>
