@@ -152,28 +152,28 @@ const Agents = ({ agents }) => {
       </div>
 
       {/* Two Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column - Agent List */}
-        <div className="lg:col-span-1">
+      <div className="flex gap-6">
+        {/* Left Column - Agent List (wider by 10px) */}
+        <div className="w-80">
           <Card>
             <CardHeader>
               <CardTitle>AI Agents</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {agents.map((agent) => (
-                <div key={agent.id}>
-                  {/* Agent Button */}
-                  <div className="w-full">
-                    <Button
-                      variant={selectedAgent?.id === agent.id ? "default" : "outline"}
-                      className={`w-full justify-start p-4 h-auto text-left ${
-                        selectedAgent?.id === agent.id 
-                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                          : 'hover:bg-slate-50'
-                      }`}
-                      onClick={() => handleAgentSelect(agent)}
-                    >
-                      <div className="flex items-start space-x-3 flex-1">
+                <div key={agent.id} className="w-full">
+                  <Button
+                    variant={selectedAgent?.id === agent.id ? "default" : "outline"}
+                    className={`w-full justify-start p-0 h-auto text-left ${
+                      selectedAgent?.id === agent.id 
+                        ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                        : 'hover:bg-slate-50'
+                    }`}
+                    onClick={() => handleAgentSelect(agent)}
+                  >
+                    <div className="w-full">
+                      {/* Main Button Content */}
+                      <div className="flex items-start space-x-3 p-4">
                         {getAgentIcon(agent.name)}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-1">
@@ -210,82 +210,82 @@ const Agents = ({ agents }) => {
                           </div>
                         </div>
                       </div>
-                    </Button>
 
-                    {/* Expanded Agent Details */}
-                    {expandedAgents[agent.id] && (
-                      <Card className="mt-2 ml-4 border-l-2 border-blue-200">
-                        <CardContent className="p-4 space-y-3">
-                          {/* Performance Metrics */}
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="text-center p-2 bg-slate-50 rounded">
-                              <p className="text-lg font-bold text-slate-900">{agent.tasksCompleted}</p>
-                              <p className="text-xs text-slate-600">Tasks Completed</p>
+                      {/* Integrated Expanded Details */}
+                      {expandedAgents[agent.id] && (
+                        <div className="px-4 pb-4 border-t border-white/20">
+                          <div className="pt-3 space-y-3">
+                            {/* Performance Metrics */}
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="text-center p-2 bg-white/10 rounded text-xs">
+                                <p className="text-lg font-bold">{agent.tasksCompleted}</p>
+                                <p className="text-xs opacity-80">Tasks Completed</p>
+                              </div>
+                              <div className="text-center p-2 bg-white/10 rounded text-xs">
+                                <p className={`text-lg font-bold ${selectedAgent?.id === agent.id ? 'text-white' : getSuccessRateColor(agent.successRate)}`}>
+                                  {agent.successRate}
+                                </p>
+                                <p className="text-xs opacity-80">Success Rate</p>
+                              </div>
                             </div>
-                            <div className="text-center p-2 bg-slate-50 rounded">
-                              <p className={`text-lg font-bold ${getSuccessRateColor(agent.successRate)}`}>
-                                {agent.successRate}
-                              </p>
-                              <p className="text-xs text-slate-600">Success Rate</p>
+
+                            {/* Success Rate Progress */}
+                            <div>
+                              <div className="flex justify-between items-center mb-1">
+                                <span className="text-xs opacity-80">Performance</span>
+                                <span className="text-xs font-medium">
+                                  {agent.successRate}
+                                </span>
+                              </div>
+                              <Progress value={getSuccessRateProgress(agent.successRate)} className="h-2" />
+                            </div>
+
+                            {/* Last Activity */}
+                            <div className="flex items-center justify-between text-xs pt-2 border-t border-white/20">
+                              <span className="opacity-80">Last Active</span>
+                              <span className="font-medium">{agent.lastActive}</span>
+                            </div>
+
+                            {/* Action Buttons */}
+                            <div className="flex gap-2 pt-2">
+                              <Button 
+                                size="sm" 
+                                variant={selectedAgent?.id === agent.id ? "secondary" : (agent.status === 'active' ? 'outline' : 'default')}
+                                className="flex-1 text-xs"
+                              >
+                                {agent.status === 'active' ? (
+                                  <>
+                                    <Pause className="w-3 h-3 mr-1" />
+                                    Pause
+                                  </>
+                                ) : (
+                                  <>
+                                    <Play className="w-3 h-3 mr-1" />
+                                    Start
+                                  </>
+                                )}
+                              </Button>
+                              <Button variant={selectedAgent?.id === agent.id ? "secondary" : "outline"} size="sm" className="flex-1 text-xs">
+                                <BarChart3 className="w-3 h-3 mr-1" />
+                                Analytics
+                              </Button>
+                              <Button variant={selectedAgent?.id === agent.id ? "secondary" : "outline"} size="sm" className="px-2">
+                                <Settings className="w-3 h-3" />
+                              </Button>
                             </div>
                           </div>
-
-                          {/* Success Rate Progress */}
-                          <div>
-                            <div className="flex justify-between items-center mb-1">
-                              <span className="text-xs text-slate-600">Performance</span>
-                              <span className={`text-xs font-medium ${getSuccessRateColor(agent.successRate)}`}>
-                                {agent.successRate}
-                              </span>
-                            </div>
-                            <Progress value={getSuccessRateProgress(agent.successRate)} className="h-2" />
-                          </div>
-
-                          {/* Last Activity */}
-                          <div className="flex items-center justify-between text-xs pt-2 border-t">
-                            <span className="text-slate-600">Last Active</span>
-                            <span className="font-medium">{agent.lastActive}</span>
-                          </div>
-
-                          {/* Action Buttons */}
-                          <div className="flex gap-2 pt-2">
-                            <Button 
-                              size="sm" 
-                              variant={agent.status === 'active' ? 'outline' : 'default'}
-                              className="flex-1 text-xs"
-                            >
-                              {agent.status === 'active' ? (
-                                <>
-                                  <Pause className="w-3 h-3 mr-1" />
-                                  Pause
-                                </>
-                              ) : (
-                                <>
-                                  <Play className="w-3 h-3 mr-1" />
-                                  Start
-                                </>
-                              )}
-                            </Button>
-                            <Button variant="outline" size="sm" className="flex-1 text-xs">
-                              <BarChart3 className="w-3 h-3 mr-1" />
-                              Analytics
-                            </Button>
-                            <Button variant="outline" size="sm" className="px-2">
-                              <Settings className="w-3 h-3" />
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-                  </div>
+                        </div>
+                      )}
+                    </div>
+                  </Button>
                 </div>
               ))}
             </CardContent>
           </Card>
         </div>
 
-        {/* Right Column - Agent Activity */}
-        <div className="lg:col-span-2">
+        {/* Right Column - Agent Activity (narrower by 10px) */}
+        <div className="flex-1">
           <Card className="h-full">
             <CardHeader>
               <CardTitle>Agent Activity</CardTitle>
