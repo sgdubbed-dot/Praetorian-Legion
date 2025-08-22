@@ -340,54 +340,107 @@ export const agents = [
     name: "Market Research Agent",
     status: "active",
     activity: "Analyzing demographic data for Austin market",
+    description: "Analyzes market trends, demographics, and competitive landscape to identify opportunities",
+    purpose: "Market intelligence and strategic analysis",
     tasksCompleted: 156,
     successRate: "94%",
-    lastActive: "2 minutes ago"
+    lastActive: "2 minutes ago",
+    activities: [
+      "Analyzing Austin metro area demographic shifts for Q1 2024",
+      "Tracking competitor rate changes across 15 local lenders",
+      "Identifying emerging neighborhoods with high purchase activity",
+      "Researching FHA loan demand patterns in suburban markets",
+      "Monitoring interest rate impact on refinancing volume"
+    ]
   },
   {
     id: 2,
     name: "Lead Discovery Agent",
     status: "active", 
     activity: "Scanning social platforms for first-time buyers",
+    description: "Identifies and qualifies potential mortgage prospects across digital platforms",
+    purpose: "Automated lead identification and qualification",
     tasksCompleted: 243,
     successRate: "87%",
-    lastActive: "5 minutes ago"
+    lastActive: "5 minutes ago",
+    activities: [
+      "Scanning Facebook first-time homebuyer groups for qualified prospects",
+      "Monitoring LinkedIn for job changes indicating purchase readiness",
+      "Identifying Reddit users discussing mortgage pre-approval questions",
+      "Tracking BiggerPockets forum activity for investment property leads",
+      "Analyzing social media engagement patterns to score lead quality"
+    ]
   },
   {
     id: 3,
     name: "Lead Nurturing Agent",
     status: "active",
     activity: "Following up with warm refinance prospects",
+    description: "Manages ongoing relationships and follow-up sequences with prospects",
+    purpose: "Relationship building and prospect engagement",
     tasksCompleted: 189,
     successRate: "91%",
-    lastActive: "1 minute ago"
+    lastActive: "1 minute ago",
+    activities: [
+      "Sending personalized rate alert emails to 127 warm refinance prospects",
+      "Managing SMS follow-up sequences for first-time buyer inquiries",
+      "Scheduling callback appointments with high-intent leads",
+      "Updating CRM records with latest prospect interaction data",
+      "Triggering automated content delivery based on prospect behavior"
+    ]
   },
   {
     id: 4,
     name: "Lead Closing Agent", 
     status: "idle",
     activity: "Preparing closing documents for hot leads",
+    description: "Manages final conversion process and deal closure coordination",
+    purpose: "Deal closure and customer conversion",
     tasksCompleted: 78,
     successRate: "96%",
-    lastActive: "15 minutes ago"
+    lastActive: "15 minutes ago",
+    activities: [
+      "Coordinating with underwriters on 8 active loan applications",
+      "Preparing closing documentation packages for 3 scheduled closings",
+      "Following up on outstanding document requirements from borrowers",
+      "Scheduling final walkthrough appointments with buyers and agents"
+    ]
   },
   {
     id: 5,
     name: "Chief of Staff Agent",
     status: "active",
     activity: "Managing daily agenda and prioritizing communications",
+    description: "Provides executive support and manages administrative tasks",
+    purpose: "Administrative coordination and task prioritization",
     tasksCompleted: 342,
     successRate: "98%",
-    lastActive: "30 seconds ago"
+    lastActive: "30 seconds ago",
+    activities: [
+      "Prioritizing 23 new email inquiries by urgency and conversion potential",
+      "Scheduling appointments and managing calendar conflicts",
+      "Preparing daily briefing with key metrics and priority action items",
+      "Coordinating follow-up tasks across all other AI agents",
+      "Managing communication workflows and response time optimization"
+    ]
   },
   {
     id: 6,
     name: "Compliance and Enforcement Agent",
     status: "active",
     activity: "Monitoring federal loan regulations and social media platform terms",
+    description: "Ensures regulatory compliance and monitors platform policy changes",
+    purpose: "Regulatory compliance and risk management",
     tasksCompleted: 127,
     successRate: "89%",
-    lastActive: "3 minutes ago"
+    lastActive: "3 minutes ago",
+    activities: [
+      "Monitoring CFPB regulation updates for mortgage lending compliance",
+      "Reviewing Facebook and LinkedIn advertising policy changes",
+      "Auditing marketing campaigns for RESPA and TILA compliance",
+      "Tracking state-level licensing requirement updates across 12 states",
+      "Ensuring social media content adheres to platform terms of service"
+    ]
   }
 ];
 
