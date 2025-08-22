@@ -72,6 +72,8 @@ const Agents = ({ agents }) => {
       return <CheckCircle className="w-5 h-5 text-orange-600" />;
     } else if (name.toLowerCase().includes('chief of staff')) {
       return <Bot className="w-5 h-5 text-indigo-600" />;
+    } else if (name.toLowerCase().includes('compliance')) {
+      return <Shield className="w-5 h-5 text-red-600" />;
     }
     return <Bot className="w-5 h-5 text-slate-600" />;
   };
