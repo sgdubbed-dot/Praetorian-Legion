@@ -201,6 +201,41 @@ const SettingsTab = ({ settings }) => {
             </CardContent>
           </Card>
 
+          {/* Account Settings */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Settings className="w-5 h-5 text-slate-600" />
+                <span>Account Settings</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Email Notifications</p>
+                  <p className="text-xs text-slate-600">Receive lead alerts and updates</p>
+                </div>
+                <Button variant="outline" size="sm">Configure</Button>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Security Settings</p>
+                  <p className="text-xs text-slate-600">2FA, password, login history</p>
+                </div>
+                <Button variant="outline" size="sm">Manage</Button>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Data Export</p>
+                  <p className="text-xs text-slate-600">Export leads and performance data</p>
+                </div>
+                <Button variant="outline" size="sm">Export</Button>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Security */}
           <Card>
             <CardHeader className="pb-3">
