@@ -122,7 +122,7 @@ const Dashboard = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="strategy">
+          <TabsContent value="campaign-control">
             <CampaignControl />
           </TabsContent>
           
