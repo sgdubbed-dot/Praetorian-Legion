@@ -292,48 +292,46 @@ const Agenda = () => {
         </CardHeader>
         {tasksExpanded && (
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-3">
               {tasks.map((task) => (
-                <div key={task.id} className={`p-4 rounded-lg border ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
-                  <div className="space-y-3">
-                    <div className="flex items-start space-x-3">
-                      <button
-                        onClick={() => toggleTask(task.id)}
-                        className={`mt-1 ${task.completed ? 'text-green-600' : 'text-slate-400'}`}
-                      >
-                        <CheckCircle className="w-5 h-5" />
-                      </button>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center space-x-2 mb-2">
-                          {getPriorityIcon(task.priority)}
-                          <h4 className={`font-semibold text-sm ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
-                            {task.activity}
-                          </h4>
-                        </div>
-                        <p className={`text-xs mb-2 ${task.completed ? 'text-slate-400' : 'text-slate-700'}`}>
-                          {task.description}
-                        </p>
-                        
-                        {/* Progress and Status */}
-                        <div className="space-y-2">
-                          {getProgressBadge(task.progress)}
-                          <div className="flex items-center space-x-2 text-xs">
-                            <span className="text-slate-500">Due: {task.dueTime}</span>
+                <div key={task.id} className={`flex items-center p-4 rounded-lg border w-full ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
+                  <div className="flex items-center space-x-4 flex-1">
+                    <button
+                      onClick={() => toggleTask(task.id)}
+                      className={`${task.completed ? 'text-green-600' : 'text-slate-400'}`}
+                    >
+                      <CheckCircle className="w-5 h-5" />
+                    </button>
+                    
+                    <div className="flex items-center space-x-2">
+                      {getPriorityIcon(task.priority)}
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <h4 className={`font-semibold text-sm ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
+                        {task.activity}
+                      </h4>
+                    </div>
+
+                    <div className="flex items-center space-x-4">
+                      {getProgressBadge(task.progress)}
+                      
+                      <div className="flex items-center space-x-2 text-xs">
+                        {getReminderIcon(task.reminder) && (
+                          <div className="flex items-center space-x-1">
+                            {getReminderIcon(task.reminder)}
+                            <span className="text-slate-600">Reminder</span>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            {getReminderIcon(task.reminder) && (
-                              <div className="flex items-center space-x-1">
-                                {getReminderIcon(task.reminder)}
-                                <span className="text-xs text-slate-600">Reminder</span>
-                              </div>
-                            )}
-                            {task.leadId && (
-                              <Badge variant="outline" className="text-xs">
-                                {task.leadId}
-                              </Badge>
-                            )}
-                          </div>
-                        </div>
+                        )}
+                      </div>
+
+                      <div className="text-xs text-slate-600 text-right min-w-0">
+                        <div>{task.dueTime}</div>
+                        {task.leadId && (
+                          <Badge variant="outline" className="text-xs mt-1">
+                            {task.leadId}
+                          </Badge>
+                        )}
                       </div>
                     </div>
                   </div>
