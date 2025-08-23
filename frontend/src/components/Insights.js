@@ -172,152 +172,172 @@ const Insights = ({ insights }) => {
                   categoryFilter === 'all' ? 'text-white' : 'text-slate-900'
                 }`}>All</span>
               </Button>
-              <div className="grid grid-cols-3 gap-2">
-                <Button
-                  variant={categoryFilter === 'Demographics' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Demographics')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Demographics' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <Users className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Demographics' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Demographics
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-                <Button
-                  variant={categoryFilter === 'Market Trends' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Market Trends')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Market Trends' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <TrendingUp className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Market Trends' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Market Trends
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-                <Button
-                  variant={categoryFilter === 'Channel Analysis' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Channel Analysis')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Channel Analysis' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <BarChart3 className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Channel Analysis
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-                <Button
-                  variant={categoryFilter === 'Competition' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Competition')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Competition' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <Target className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Competition' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Competition
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-                <Button
-                  variant={categoryFilter === 'Seasonality' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Seasonality')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Seasonality' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <Calendar className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Seasonality' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Seasonality
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-                <Button
-                  variant={categoryFilter === 'Geographic' ? 'default' : 'outline'}
-                  onClick={() => setCategoryFilter('Geographic')}
-                  size="sm"
-                  className={`flex flex-col items-center h-auto py-3 font-sans ${
-                    categoryFilter === 'Geographic' 
-                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                      : 'hover:bg-blue-50'
-                  }`}
-                >
-                  <Globe className={`w-6 h-6 mb-1 ${
-                    categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
-                  }`} />
-                  <span className={`text-base font-bold ${
-                    categoryFilter === 'Geographic' ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    Geographic
-                  </span>
-                  <span className={`text-sm mt-1 font-bold ${
-                    categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
-                  }`}>
-                    1
-                  </span>
-                </Button>
-              </div>
+            <div className="flex gap-2 flex-wrap">
+              <Button
+                variant={categoryFilter === 'all' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('all')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'all' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <span className={`text-lg font-bold ${
+                  categoryFilter === 'all' ? 'text-white' : 'text-slate-900'
+                }`}>All</span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Demographics' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Demographics')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Demographics' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <Users className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Demographics' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Demographics
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Demographics' ? 'text-white' : 'text-blue-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Market Trends' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Market Trends')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Market Trends' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <TrendingUp className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Market Trends' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Market Trends
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Market Trends' ? 'text-white' : 'text-green-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Channel Analysis' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Channel Analysis')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Channel Analysis' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <BarChart3 className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Channel Analysis
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Channel Analysis' ? 'text-white' : 'text-purple-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Competition' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Competition')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Competition' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <Target className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Competition' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Competition
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Competition' ? 'text-white' : 'text-red-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Seasonality' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Seasonality')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Seasonality' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <Calendar className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Seasonality' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Seasonality
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Seasonality' ? 'text-white' : 'text-orange-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+
+              <Button
+                variant={categoryFilter === 'Geographic' ? 'default' : 'outline'}
+                onClick={() => setCategoryFilter('Geographic')}
+                size="sm"
+                className={`flex flex-col items-center h-auto py-3 font-sans ${
+                  categoryFilter === 'Geographic' 
+                    ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                    : 'hover:bg-blue-50'
+                }`}
+              >
+                <Globe className={`w-6 h-6 mb-1 ${
+                  categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
+                }`} />
+                <span className={`text-base font-bold ${
+                  categoryFilter === 'Geographic' ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Geographic
+                </span>
+                <span className={`text-sm mt-1 font-bold ${
+                  categoryFilter === 'Geographic' ? 'text-white' : 'text-teal-600'
+                }`}>
+                  1
+                </span>
+              </Button>
+            </div>
             </div>
           </div>
         </CardContent>
