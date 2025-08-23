@@ -171,7 +171,7 @@ const SettingsTab = ({ settings }) => {
         {/* Right Column */}
         <div className="space-y-4">
           {/* Subscription */}
-          <Card>
+          <Card className="h-80">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Crown className="w-5 h-5 text-yellow-600" />
