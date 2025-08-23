@@ -179,7 +179,7 @@ const Agents = ({ agents }) => {
                         {getAgentIcon(agent.name)}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-1">
-                            <p className="font-medium text-sm truncate pr-2">{agent.name}</p>
+                            <p className="font-medium text-sm truncate pr-2">{agent.name.replace(' Agent', '')}</p>
                             <div className="flex items-center space-x-1 flex-shrink-0">
                               {getStatusBadge(agent.status)}
                             </div>
