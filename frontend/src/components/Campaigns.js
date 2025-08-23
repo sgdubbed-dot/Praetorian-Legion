@@ -234,7 +234,7 @@ const Campaigns = ({ campaigns }) => {
                 </div>
               </div>
 
-              <div className="flex gap-2 mt-4 pt-4 border-t">
+              <div className="flex items-center gap-2 mt-4 pt-4 border-t">
                 <Button 
                   size="sm" 
                   className="flex-1"
@@ -242,7 +242,7 @@ const Campaigns = ({ campaigns }) => {
                 >
                   View Details
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" className="px-4">
                   <ExternalLink className="w-4 h-4" />
                 </Button>
               </div>
