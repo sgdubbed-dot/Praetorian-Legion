@@ -27,7 +27,7 @@ import SettingsTab from './SettingsTab';
 import Agenda from './Agenda';
 
 // Mock data
-import { mockData } from '../mockData';
+import { campaigns, agents, forums, insights, kpis, settings } from '../mockData';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('campaign-control');
