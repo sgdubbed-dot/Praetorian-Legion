@@ -213,67 +213,13 @@ const Agents = ({ agents }) => {
                         </div>
                       </div>
 
-                      {/* Integrated Expanded Details */}
+                      {/* Expanded Agent Details - Only name and description */}
                       {expandedAgents[agent.id] && (
                         <div className="px-4 pb-4 border-t border-white/20">
-                          <div className="pt-3 space-y-3">
-                            {/* Performance Metrics */}
-                            <div className="grid grid-cols-2 gap-3">
-                              <div className="text-center p-2 bg-white/10 rounded text-xs">
-                                <p className="text-lg font-bold">{agent.tasksCompleted}</p>
-                                <p className="text-xs opacity-80">Tasks Completed</p>
-                              </div>
-                              <div className="text-center p-2 bg-white/10 rounded text-xs">
-                                <p className={`text-lg font-bold ${selectedAgent?.id === agent.id ? 'text-white' : getSuccessRateColor(agent.successRate)}`}>
-                                  {agent.successRate}
-                                </p>
-                                <p className="text-xs opacity-80">Success Rate</p>
-                              </div>
-                            </div>
-
-                            {/* Success Rate Progress */}
+                          <div className="pt-3 space-y-2">
                             <div>
-                              <div className="flex justify-between items-center mb-1">
-                                <span className="text-xs opacity-80">Performance</span>
-                                <span className="text-xs font-medium">
-                                  {agent.successRate}
-                                </span>
-                              </div>
-                              <Progress value={getSuccessRateProgress(agent.successRate)} className="h-2" />
-                            </div>
-
-                            {/* Last Activity */}
-                            <div className="flex items-center justify-between text-xs pt-2 border-t border-white/20">
-                              <span className="opacity-80">Last Active</span>
-                              <span className="font-medium">{agent.lastActive}</span>
-                            </div>
-
-                            {/* Action Buttons */}
-                            <div className="flex gap-2 pt-2">
-                              <Button 
-                                size="sm" 
-                                variant={selectedAgent?.id === agent.id ? "secondary" : (agent.status === 'active' ? 'outline' : 'default')}
-                                className="flex-1 text-xs"
-                              >
-                                {agent.status === 'active' ? (
-                                  <>
-                                    <Pause className="w-3 h-3 mr-1" />
-                                    Pause
-                                  </>
-                                ) : (
-                                  <>
-                                    <Play className="w-3 h-3 mr-1" />
-                                    Start
-                                  </>
-                                )}
-                              </Button>
-                              <Button variant={selectedAgent?.id === agent.id ? "secondary" : "outline"} size="sm" className="flex-1 text-xs">
-                                <BarChart3 className="w-3 h-3 mr-1" />
-                                Analytics
-                              </Button>
-                              <Button variant={selectedAgent?.id === agent.id ? "secondary" : "outline"} size="sm" className="px-2">
-                                <Settings className="w-3 h-3" />
-                              </Button>
+                              <p className="font-medium text-sm">{agent.name.replace(' Agent', '')}</p>
+                              <p className="text-xs opacity-80">{agent.description}</p>
                             </div>
                           </div>
                         </div>
