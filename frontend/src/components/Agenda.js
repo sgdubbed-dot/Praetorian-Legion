@@ -367,20 +367,11 @@ const Agenda = () => {
         return <MessageSquare className="w-4 h-4 text-green-600" />;
       case 'voicemail':
         return <Phone className="w-4 h-4 text-purple-600" />;
+      case 'crm':
+        return <MessageCircle2 className="w-4 h-4 text-indigo-600" />;
       default:
         return <Mail className="w-4 h-4 text-slate-600" />;
     }
-  };
-
-  // Calculate totals
-  const totalCommunications = {
-    emails: [...mockCommunications.high, ...mockCommunications.medium, ...mockCommunications.low].filter(c => c.type === 'email').length,
-    texts: [...mockCommunications.high, ...mockCommunications.medium, ...mockCommunications.low].filter(c => c.type === 'text').length,
-    voicemails: [...mockCommunications.high, ...mockCommunications.medium, ...mockCommunications.low].filter(c => c.type === 'voicemail').length,
-    high: mockCommunications.high.length,
-    medium: mockCommunications.medium.length,
-    low: mockCommunications.low.length,
-    junk: 12 // Mock junk count
   };
 
   return (
