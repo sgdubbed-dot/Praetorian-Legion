@@ -30,7 +30,7 @@ import Agenda from './Agenda';
 import { mockData } from '../mockData';
 
 const Dashboard = () => {
-  const [activeTab, setActiveTab] = useState('strategy');
+  const [activeTab, setActiveTab] = useState('campaign-control');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
