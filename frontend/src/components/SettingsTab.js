@@ -276,32 +276,32 @@ const SettingsTab = ({ settings }) => {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center space-x-2 text-lg">
-                <Headphones className="w-5 h-5 text-blue-600" />
+                <Headphones className="w-5 h-5 text-green-600" />
                 <span>Support</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-700">Documentation</span>
-                  <Button variant="outline" size="sm">View</Button>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Help Center</p>
+                  <p className="text-xs text-slate-600">Documentation and guides</p>
                 </div>
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-700">Video Tutorials</span>
-                  <Button variant="outline" size="sm">Watch</Button>
-                </div>
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-700">Contact Support</span>
-                  <Button variant="outline" size="sm">Chat</Button>
-                </div>
+                <Button variant="outline" size="sm">
+                  <Globe className="w-4 h-4 mr-2" />
+                  Visit
+                </Button>
               </div>
 
-              <Button size="sm" className="w-full">
-                <Headphones className="w-4 h-4 mr-2" />
-                Get Help
-              </Button>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Contact Support</p>
+                  <p className="text-xs text-slate-600">Get help from our team</p>
+                </div>
+                <Button variant="outline" size="sm">
+                  <Headphones className="w-4 h-4 mr-2" />
+                  Contact
+                </Button>
+              </div>
             </CardContent>
           </Card>
         </div>
