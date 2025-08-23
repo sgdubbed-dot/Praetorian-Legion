@@ -24,7 +24,7 @@ const SettingsTab = ({ settings }) => {
   const [editMode, setEditMode] = useState(false);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Broker Profile */}
       <Card>
         <CardHeader>
