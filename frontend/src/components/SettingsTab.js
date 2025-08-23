@@ -233,100 +233,74 @@ const SettingsTab = ({ settings }) => {
         </CardContent>
       </Card>
 
-      {/* Additional Settings */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Security */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Shield className="w-5 h-5 text-red-600" />
-              <span>Security</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-slate-900">Two-Factor Authentication</p>
-                <p className="text-xs text-slate-600">Add extra security to your account</p>
+          {/* Security */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Shield className="w-5 h-5 text-red-600" />
+                <span>Security</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Two-Factor Authentication</p>
+                  <p className="text-xs text-slate-600">Add extra security to your account</p>
+                </div>
+                <Badge variant="outline" className="text-orange-600">
+                  Not Enabled
+                </Badge>
               </div>
-              <Badge variant="outline" className="text-orange-600">
-                Not Enabled
-              </Badge>
-            </div>
-            
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-slate-900">Password</p>
-                <p className="text-xs text-slate-600">Last updated 3 months ago</p>
+              
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-sm">Password</p>
+                  <p className="text-xs text-slate-600">Last updated 3 months ago</p>
+                </div>
+                <Button variant="outline" size="sm">
+                  Update
+                </Button>
               </div>
-              <Button variant="outline" size="sm">
-                Update
+
+              <Button size="sm" className="w-full">
+                <Shield className="w-4 h-4 mr-2" />
+                Security Settings
               </Button>
-            </div>
+            </CardContent>
+          </Card>
 
-            <Button size="sm" className="w-full">
-              <Shield className="w-4 h-4 mr-2" />
-              Security Settings
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Support */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Headphones className="w-5 h-5 text-blue-600" />
-              <span>Support</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-700">Documentation</span>
-                <Button variant="outline" size="sm">View</Button>
+          {/* Support */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Headphones className="w-5 h-5 text-blue-600" />
+                <span>Support</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-slate-700">Documentation</span>
+                  <Button variant="outline" size="sm">View</Button>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-slate-700">Video Tutorials</span>
+                  <Button variant="outline" size="sm">Watch</Button>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-slate-700">Contact Support</span>
+                  <Button variant="outline" size="sm">Chat</Button>
+                </div>
               </div>
-              
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-700">Video Tutorials</span>
-                <Button variant="outline" size="sm">Watch</Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-700">Contact Support</span>
-                <Button variant="outline" size="sm">Chat</Button>
-              </div>
-            </div>
 
-            <Button size="sm" className="w-full">
-              <Headphones className="w-4 h-4 mr-2" />
-              Get Help
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* System Information */}
-      <Card>
-        <CardHeader>
-          <CardTitle>System Information</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <p className="text-sm font-medium text-slate-600">Version</p>
-              <p className="text-lg font-semibold text-slate-900">LoanAI Pro v2.1.0</p>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-slate-600">Environment</p>
-              <p className="text-lg font-semibold text-slate-900">Production</p>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-slate-600">Last Update</p>
-              <p className="text-lg font-semibold text-slate-900">Dec 15, 2024</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+              <Button size="sm" className="w-full">
+                <Headphones className="w-4 h-4 mr-2" />
+                Get Help
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
