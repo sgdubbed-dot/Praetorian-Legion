@@ -385,174 +385,83 @@ const Agenda = () => {
 
   return (
     <div className="space-y-6">
-      {/* Prioritized Tasks - Top, Horizontal, Collapsible */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle>Prioritized Tasks</CardTitle>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setTasksExpanded(!tasksExpanded)}
-              className="p-1 h-auto"
-            >
-              {tasksExpanded ? (
-                <ChevronUp className="w-4 h-4" />
-              ) : (
-                <ChevronDown className="w-4 h-4" />
-              )}
-            </Button>
-          </div>
-        </CardHeader>
-        {tasksExpanded && (
-          <CardContent>
-            <div className="space-y-3">
-              {tasks.map((task) => (
-                <div key={task.id} className={`flex items-center p-4 rounded-lg border w-full ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
-                  <div className="flex items-center space-x-4 flex-1">
-                    <button
-                      onClick={() => toggleTask(task.id)}
-                      className={`${task.completed ? 'text-green-600' : 'text-slate-400'}`}
-                    >
-                      <CheckCircle className="w-5 h-5" />
-                    </button>
-                    
-                    <div className="flex items-center space-x-2">
-                      {getPriorityIcon(task.priority)}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h4 className={`font-semibold text-sm ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
-                        {task.activity}
-                      </h4>
-                    </div>
-
-                    <div className="flex items-center space-x-4">
-                      {getProgressBadge(task.progress)}
-                      
-                      <div className="flex items-center space-x-2 text-xs">
-                        {getReminderIcon(task.reminder) && (
-                          <div className="flex items-center space-x-1">
-                            {getReminderIcon(task.reminder)}
-                            <span className="text-slate-600">Reminder</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="text-xs text-slate-600 text-right min-w-0">
-                        <div>{task.dueTime}</div>
-                        {task.leadId && (
-                          <Badge variant="outline" className="text-xs mt-1">
-                            {task.leadId}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        )}
-      </Card>
-
-      {/* Two Column Layout */}
+      {/* Two Column Layout - Tasks Left, Chat Right */}
       <div className="flex gap-6">
-        {/* Left Column - Communication Summary */}
-        <div className="w-1/2 space-y-6">
-          {/* Communication Summary */}
+        {/* Left Column - Prioritized Tasks */}
+        <div className="w-1/2">
           <Card>
             <CardHeader>
-              <CardTitle>Communication Summary</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {/* Priority Sections */}
-              <div className="space-y-6">
-                {/* High Priority */}
-                <div>
-                  <h3 className="text-lg font-semibold text-red-800 mb-3 flex items-center">
-                    <AlertTriangle className="w-5 h-5 mr-2" />
-                    High Priority ({mockCommunications.high.length})
-                  </h3>
-                  <div className="space-y-3">
-                    {mockCommunications.high.map((comm) => (
-                      <div key={comm.id} className="p-4 bg-red-50 border border-red-200 rounded-lg">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex items-center space-x-2">
-                            {getTypeIcon(comm.type)}
-                            <span className="font-medium">{comm.from}</span>
-                            <Badge variant="outline" className="text-red-700">
-                              {comm.leadStatus}
-                            </Badge>
-                          </div>
-                          <span className="text-xs text-slate-500">{comm.timestamp}</span>
-                        </div>
-                        <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
-                        <p className="text-sm text-slate-700">{comm.summary}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Medium Priority */}
-                <div>
-                  <h3 className="text-lg font-semibold text-orange-800 mb-3 flex items-center">
-                    <Clock className="w-5 h-5 mr-2" />
-                    Medium Priority ({mockCommunications.medium.length})
-                  </h3>
-                  <div className="space-y-3">
-                    {mockCommunications.medium.map((comm) => (
-                      <div key={comm.id} className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex items-center space-x-2">
-                            {getTypeIcon(comm.type)}
-                            <span className="font-medium">{comm.from}</span>
-                            <Badge variant="outline" className="text-orange-700">
-                              {comm.leadStatus}
-                            </Badge>
-                          </div>
-                          <span className="text-xs text-slate-500">{comm.timestamp}</span>
-                        </div>
-                        <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
-                        <p className="text-sm text-slate-700">{comm.summary}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Low Priority */}
-                <div>
-                  <h3 className="text-lg font-semibold text-blue-800 mb-3 flex items-center">
-                    <CheckCircle className="w-5 h-5 mr-2" />
-                    Low Priority ({mockCommunications.low.length})
-                  </h3>
-                  <div className="space-y-3">
-                    {mockCommunications.low.map((comm) => (
-                      <div key={comm.id} className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex items-center space-x-2">
-                            {getTypeIcon(comm.type)}
-                            <span className="font-medium">{comm.from}</span>
-                            <Badge variant="outline" className="text-blue-700">
-                              {comm.leadStatus}
-                            </Badge>
-                          </div>
-                          <span className="text-xs text-slate-500">{comm.timestamp}</span>
-                        </div>
-                        <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
-                        <p className="text-sm text-slate-700">{comm.summary}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="flex items-center justify-between">
+                <CardTitle>Prioritized Tasks</CardTitle>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setTasksExpanded(!tasksExpanded)}
+                  className="p-1 h-auto"
+                >
+                  {tasksExpanded ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </Button>
               </div>
-            </CardContent>
+            </CardHeader>
+            {tasksExpanded && (
+              <CardContent>
+                <div className="space-y-3">
+                  {tasks.map((task) => (
+                    <div key={task.id} className={`flex items-center p-4 rounded-lg border w-full ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
+                      <div className="flex items-center space-x-4 flex-1">
+                        <button
+                          onClick={() => toggleTask(task.id)}
+                          className={`${task.completed ? 'text-green-600' : 'text-slate-400'}`}
+                        >
+                          <CheckCircle className="w-5 h-5" />
+                        </button>
+                        
+                        <div className="flex items-center space-x-2">
+                          {getPriorityIcon(task.priority)}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <h4 className={`font-semibold text-sm ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
+                            {task.activity}
+                          </h4>
+                        </div>
+
+                        <div className="flex items-center space-x-4">
+                          {getProgressBadge(task.progress)}
+                          
+                          <div className="flex items-center space-x-2 text-xs">
+                            {getReminderIcon(task.reminder) && (
+                              <div className="flex items-center space-x-1">
+                                {getReminderIcon(task.reminder)}
+                                <span className="text-slate-600">Reminder</span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="text-xs text-slate-600 text-right min-w-0">
+                            <div>{task.dueTime}</div>
+                            {task.leadId && (
+                              <Badge variant="outline" className="text-xs mt-1">
+                                {task.leadId}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            )}
           </Card>
         </div>
 
-        {/* Right Column - Chief of Staff Chat + Communication Stats */}
-        <div className="w-1/2 space-y-6">
-          {/* Chief of Staff Chat */}
+        {/* Right Column - Chief of Staff Chat */}
+        <div className="w-1/2">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
@@ -606,59 +515,131 @@ const Agenda = () => {
               </div>
             </CardContent>
           </Card>
-
-          {/* Communication Stats */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Communication Stats</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 gap-3">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center space-x-2">
-                    <Mail className="w-4 h-4 text-blue-600" />
-                    <span className="text-sm">Emails</span>
-                  </div>
-                  <span className="font-semibold">{totalCommunications.emails}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center space-x-2">
-                    <MessageSquare className="w-4 h-4 text-green-600" />
-                    <span className="text-sm">Texts</span>
-                  </div>
-                  <span className="font-semibold">{totalCommunications.texts}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center space-x-2">
-                    <Phone className="w-4 h-4 text-purple-600" />
-                    <span className="text-sm">Voicemails</span>
-                  </div>
-                  <span className="font-semibull">{totalCommunications.voicemails}</span>
-                </div>
-              </div>
-              
-              <div className="border-t pt-4 space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-red-700">High Priority</span>
-                  <span className="font-semibold text-red-700">{totalCommunications.high}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-orange-700">Medium Priority</span>
-                  <span className="font-semibold text-orange-700">{totalCommunications.medium}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-blue-700">Low Priority</span>
-                  <span className="font-semibold text-blue-700">{totalCommunications.low}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-slate-600">Junk</span>
-                  <span className="font-semibold text-slate-600">{totalCommunications.junk}</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
+
+      {/* Full Width Communication Summary */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Communication Summary</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-6">
+            {/* Email Section */}
+            <div>
+              <h3 className="text-lg font-semibold text-blue-800 mb-3 flex items-center">
+                <Mail className="w-5 h-5 mr-2" />
+                Email Communications ({mockCommunications.email.length})
+              </h3>
+              <div className="space-y-3">
+                {mockCommunications.email.map((comm) => (
+                  <div key={comm.id} className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <Mail className="w-4 h-4 text-blue-600" />
+                        <span className="font-medium">{comm.from}</span>
+                        <Badge variant="outline" className={`${
+                          comm.priority === 'high' ? 'text-red-700' : 
+                          comm.priority === 'medium' ? 'text-orange-700' : 'text-blue-700'
+                        }`}>
+                          {comm.leadStatus}
+                        </Badge>
+                      </div>
+                      <span className="text-xs text-slate-500">{comm.timestamp}</span>
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
+                    <p className="text-sm text-slate-700">{comm.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Text Message Section */}
+            <div>
+              <h3 className="text-lg font-semibold text-green-800 mb-3 flex items-center">
+                <MessageSquare className="w-5 h-5 mr-2" />
+                Text Messages ({mockCommunications.text.length})
+              </h3>
+              <div className="space-y-3">
+                {mockCommunications.text.map((comm) => (
+                  <div key={comm.id} className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <MessageSquare className="w-4 h-4 text-green-600" />
+                        <span className="font-medium">{comm.from}</span>
+                        <Badge variant="outline" className={`${
+                          comm.priority === 'high' ? 'text-red-700' : 
+                          comm.priority === 'medium' ? 'text-orange-700' : 'text-green-700'
+                        }`}>
+                          {comm.leadStatus}
+                        </Badge>
+                      </div>
+                      <span className="text-xs text-slate-500">{comm.timestamp}</span>
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
+                    <p className="text-sm text-slate-700">{comm.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Voicemail Section */}
+            <div>
+              <h3 className="text-lg font-semibold text-purple-800 mb-3 flex items-center">
+                <Phone className="w-5 h-5 mr-2" />
+                Voicemail Messages ({mockCommunications.voicemail.length})
+              </h3>
+              <div className="space-y-3">
+                {mockCommunications.voicemail.map((comm) => (
+                  <div key={comm.id} className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <Phone className="w-4 h-4 text-purple-600" />
+                        <span className="font-medium">{comm.from}</span>
+                        <Badge variant="outline" className={`${
+                          comm.priority === 'high' ? 'text-red-700' : 
+                          comm.priority === 'medium' ? 'text-orange-700' : 'text-purple-700'
+                        }`}>
+                          {comm.leadStatus}
+                        </Badge>
+                      </div>
+                      <span className="text-xs text-slate-500">{comm.timestamp}</span>
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
+                    <p className="text-sm text-slate-700">{comm.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CRM Summary Section */}
+            <div>
+              <h3 className="text-lg font-semibold text-indigo-800 mb-3 flex items-center">
+                <MessageCircle2 className="w-5 h-5 mr-2" />
+                CRM System Updates ({mockCommunications.crm.length})
+              </h3>
+              <div className="space-y-3">
+                {mockCommunications.crm.map((comm) => (
+                  <div key={comm.id} className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <MessageCircle2 className="w-4 h-4 text-indigo-600" />
+                        <span className="font-medium">{comm.from}</span>
+                        <Badge variant="outline" className="text-indigo-700">
+                          {comm.leadStatus}
+                        </Badge>
+                      </div>
+                      <span className="text-xs text-slate-500">{comm.timestamp}</span>
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-1">{comm.subject}</h4>
+                    <p className="text-sm text-slate-700">{comm.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
