@@ -368,7 +368,7 @@ const Agenda = () => {
       case 'voicemail':
         return <Phone className="w-4 h-4 text-purple-600" />;
       case 'crm':
-        return <MessageCircle2 className="w-4 h-4 text-indigo-600" />;
+        return <Database className="w-4 h-4 text-indigo-600" />;
       default:
         return <Mail className="w-4 h-4 text-slate-600" />;
     }
