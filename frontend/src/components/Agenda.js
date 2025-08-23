@@ -114,6 +114,18 @@ const mockTasks = [
   },
   {
     id: 3,
+    priority: 'high',
+    activity: 'Review Credit Report - Martinez Application',
+    description: 'Analyze credit report anomalies and prepare explanation letter for underwriter review.',
+    dueTime: '11:30 AM Today',
+    leadId: 'L007',
+    completed: false,
+    progress: 'in process',
+    status: 'active',
+    reminder: 'email'
+  },
+  {
+    id: 4,
     priority: 'medium',
     activity: 'Send Investment Property Rate Quote',
     description: 'Prepare competitive rate quote for Michael Chen investment property. Include comparison with conventional rates.',
@@ -125,7 +137,7 @@ const mockTasks = [
     reminder: 'email'
   },
   {
-    id: 4,
+    id: 5,
     priority: 'medium',
     activity: 'Schedule Appraisal - Martinez Refinance',
     description: 'Coordinate appraisal appointment for Jennifer Martinez refinance application. Target date within 7 days.',
@@ -137,7 +149,19 @@ const mockTasks = [
     reminder: 'none'
   },
   {
-    id: 5,
+    id: 6,
+    priority: 'medium',
+    activity: 'Follow Up - Wilson FHA Application',
+    description: 'Contact underwriter regarding income documentation questions on Wilson FHA loan application.',
+    dueTime: '3:00 PM Today',
+    leadId: 'L008',
+    completed: false,
+    progress: 'waiting on callback',
+    status: 'pending',
+    reminder: 'text'
+  },
+  {
+    id: 7,
     priority: 'low',
     activity: 'Update Dead Lead Resurrection Campaign',
     description: 'Review and optimize dead lead resurrection email sequences based on December performance data.',
@@ -146,6 +170,18 @@ const mockTasks = [
     completed: false,
     progress: 'waiting on callback',
     status: 'pending',
+    reminder: 'email'
+  },
+  {
+    id: 8,
+    priority: 'low',
+    activity: 'Prepare Monthly Performance Report',
+    description: 'Compile loan volume, conversion rates, and pipeline metrics for December monthly review meeting.',
+    dueTime: 'Friday',
+    leadId: null,
+    completed: false,
+    progress: 'in process',
+    status: 'active',
     reminder: 'email'
   }
 ];
