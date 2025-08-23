@@ -190,17 +190,18 @@ const Campaigns = ({ campaigns }) => {
       {/* Campaigns List */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {filteredCampaigns.map((campaign) => (
-          <Card key={campaign.id} className="hover:shadow-md transition-shadow">
-            <CardHeader className="pb-4">
-              <div className="flex items-start justify-between">
+          <Card key={campaign.id} className="hover:shadow-md transition-shadow flex flex-col h-full">
+            {/* Header Section - Fixed Height */}
+            <CardHeader className="pb-4 flex-shrink-0" style={{ minHeight: '100px' }}>
+              <div className="flex items-start justify-between h-full">
                 <div className="flex items-start space-x-3">
                   {getTypeIcon(campaign.type)}
-                  <div>
-                    <CardTitle className="text-lg">{campaign.name}</CardTitle>
+                  <div className="flex-1">
+                    <CardTitle className="text-lg leading-tight">{campaign.name}</CardTitle>
                     <p className="text-sm text-slate-600 mt-1">{campaign.type}</p>
                   </div>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 flex-shrink-0">
                   {getStatusBadge(campaign.status)}
                   <Button variant="ghost" size="sm">
                     <MoreHorizontal className="w-4 h-4" />
@@ -208,10 +209,16 @@ const Campaigns = ({ campaigns }) => {
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
-              <p className="text-sm text-slate-700 mb-4 line-clamp-2">{campaign.description}</p>
+            
+            {/* Content Section - Flexible Height */}
+            <CardContent className="flex-grow flex flex-col">
+              {/* Description - Fixed Height */}
+              <div className="mb-4" style={{ minHeight: '60px' }}>
+                <p className="text-sm text-slate-700 line-clamp-3">{campaign.description}</p>
+              </div>
               
-              <div className="space-y-3">
+              {/* Data Section - Fixed Height */}
+              <div className="space-y-3 mb-4" style={{ minHeight: '120px' }}>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-600">Leads Generated</span>
                   <span className="font-semibold">{campaign.leads}</span>
@@ -222,9 +229,10 @@ const Campaigns = ({ campaigns }) => {
                   <span className="font-medium">{new Date(campaign.created).toLocaleDateString()}</span>
                 </div>
 
-                <div className="flex items-center space-x-2">
+                {/* Platforms Section - Fixed Height */}
+                <div className="space-y-2">
                   <span className="text-sm text-slate-600">Platforms:</span>
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1" style={{ minHeight: '40px' }}>
                     {campaign.platforms.map((platform, index) => (
                       <Badge key={index} variant="outline" className="text-xs">
                         {platform}
@@ -234,17 +242,20 @@ const Campaigns = ({ campaigns }) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 mt-4 pt-4 border-t">
-                <Button 
-                  size="sm" 
-                  className="flex-1"
-                  onClick={() => setSelectedCampaign(campaign)}
-                >
-                  View Details
-                </Button>
-                <Button variant="outline" size="sm" className="px-4">
-                  <ExternalLink className="w-4 h-4" />
-                </Button>
+              {/* Button Section - Fixed Height at Bottom */}
+              <div className="mt-auto">
+                <div className="flex items-center gap-2 pt-4 border-t" style={{ minHeight: '60px' }}>
+                  <Button 
+                    size="sm" 
+                    className="flex-1"
+                    onClick={() => setSelectedCampaign(campaign)}
+                  >
+                    View Details
+                  </Button>
+                  <Button variant="outline" size="sm" className="px-4">
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
