@@ -614,7 +614,7 @@ const Agenda = () => {
                   <div key={comm.id} className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center space-x-2">
-                        <MessageCircle2 className="w-4 h-4 text-indigo-600" />
+                        <Database className="w-4 h-4 text-indigo-600" />
                         <span className="font-medium">{comm.from}</span>
                         <Badge variant="outline" className="text-indigo-700">
                           {comm.leadStatus}
