@@ -20,13 +20,51 @@ import {
   DollarSign,
   Calendar,
   TrendingUp,
-  Play,
   User,
   Home,
   CreditCard
 } from 'lucide-react';
 import LeadDetails from './LeadDetails';
 import { leads } from '../leadsData';
+
+// Mock loan data for all leads
+const generateLoanOptions = (lead) => {
+  const loanAmount = lead.loanAmount || "$350,000";
+  const baseRate = Math.random() * 2 + 6; // 6-8% base rate
+  
+  return [
+    {
+      bank: ["Wells Fargo", "Chase Bank", "Bank of America", "CitiBank", "PNC Bank"][Math.floor(Math.random() * 5)],
+      loanType: "FHA",
+      propertyType: Math.random() > 0.7 ? "Investment" : "Primary",
+      loanAmount: loanAmount,
+      interestRate: `${(baseRate - 0.3).toFixed(2)}%`,
+      points: `${(Math.random() * 1.5).toFixed(2)}`,
+      monthlyPayment: `$${(2200 + Math.random() * 800).toFixed(0)}`,
+      info: "Government-backed loan with low down payment options"
+    },
+    {
+      bank: ["Quicken Loans", "Navy Federal", "USAA", "Rocket Mortgage", "LoanDepot"][Math.floor(Math.random() * 5)],
+      loanType: ["VA", "Non-QM", "Conventional"][Math.floor(Math.random() * 3)],
+      propertyType: Math.random() > 0.6 ? "Investment" : "Primary",
+      loanAmount: loanAmount,
+      interestRate: `${(baseRate + 0.5).toFixed(2)}%`,
+      points: `${(Math.random() * 2).toFixed(2)}`,
+      monthlyPayment: `$${(2400 + Math.random() * 1000).toFixed(0)}`,
+      info: Math.random() > 0.5 ? "Bank statement loan for self-employed borrowers" : "No income documentation required"
+    },
+    {
+      bank: ["US Bank", "SunTrust", "KeyBank", "Regions Bank", "Fifth Third"][Math.floor(Math.random() * 5)],
+      loanType: ["Jumbo", "Conventional", "Portfolio"][Math.floor(Math.random() * 3)],
+      propertyType: Math.random() > 0.5 ? "Investment" : "Primary",
+      loanAmount: loanAmount,
+      interestRate: `${(baseRate + 0.8).toFixed(2)}%`,
+      points: `${(Math.random() * 1.8).toFixed(2)}`,
+      monthlyPayment: `$${(2600 + Math.random() * 1200).toFixed(0)}`,
+      info: Math.random() > 0.5 ? "Premium jumbo loan with competitive rates" : "Flexible underwriting guidelines"
+    }
+  ];
+};
 
 // Customer data with loan information
 const customerData = [
@@ -51,39 +89,7 @@ const customerData = [
       "r/RealEstate"
     ],
     notes: "Closed FHA loan successfully",
-    lastContact: "2025-01-15",
-    loanMatches: [
-      {
-        bank: "Wells Fargo",
-        loanType: "FHA",
-        loanAmount: "$450,000",
-        interestRate: "6.25%",
-        terms: "30 years",
-        monthlyPayment: "$2,772",
-        points: "1.0",
-        info: "First-time homebuyer program with 3.5% down payment"
-      },
-      {
-        bank: "Chase Bank",
-        loanType: "Non-QM",
-        loanAmount: "$450,000",
-        interestRate: "7.15%",
-        terms: "30 years",
-        monthlyPayment: "$3,018",
-        points: "0.5",
-        info: "Bank statement loan program for self-employed borrowers"
-      },
-      {
-        bank: "Bank of America",
-        loanType: "Jumbo",
-        loanAmount: "$450,000",
-        interestRate: "6.85%",
-        terms: "30 years",
-        monthlyPayment: "$2,962",
-        points: "0.75",
-        info: "Premium jumbo loan with competitive rates"
-      }
-    ]
+    lastContact: "2025-01-15"
   },
   {
     id: 9998,
@@ -106,39 +112,7 @@ const customerData = [
       "Austin Investment Group"
     ],
     notes: "Investment property refinance completed",
-    lastContact: "2025-01-20",
-    loanMatches: [
-      {
-        bank: "JPMorgan Chase",
-        loanType: "FHA",
-        loanAmount: "$620,000",
-        interestRate: "6.15%",
-        terms: "30 years",
-        monthlyPayment: "$3,764",
-        points: "0.875",
-        info: "Government-backed loan with low down payment options"
-      },
-      {
-        bank: "Quicken Loans",
-        loanType: "Non-QM",
-        loanAmount: "$620,000",
-        interestRate: "7.45%",
-        terms: "30 years",
-        monthlyPayment: "$4,298",
-        points: "1.25",
-        info: "Asset-based lending for investment properties"
-      },
-      {
-        bank: "PNC Bank",
-        loanType: "Jumbo",
-        loanAmount: "$620,000",
-        interestRate: "6.95%",
-        terms: "30 years",
-        monthlyPayment: "$4,082",
-        points: "1.0",
-        info: "High-balance conforming loan with flexible terms"
-      }
-    ]
+    lastContact: "2025-01-20"
   },
   {
     id: 9997,
@@ -161,39 +135,7 @@ const customerData = [
       "r/PersonalFinance"
     ],
     notes: "Jumbo loan for luxury home purchase",
-    lastContact: "2025-01-18",
-    loanMatches: [
-      {
-        bank: "CitiBank",
-        loanType: "FHA",
-        loanAmount: "$875,000",
-        interestRate: "6.35%",
-        terms: "30 years",
-        monthlyPayment: "$5,444",
-        points: "1.125",
-        info: "Premium FHA loan for high-value properties"
-      },
-      {
-        bank: "Navy Federal",
-        loanType: "Non-QM",
-        loanAmount: "$875,000",
-        interestRate: "7.25%",
-        terms: "30 years",
-        monthlyPayment: "$5,951",
-        points: "0.75",
-        info: "Non-traditional income verification for entrepreneurs"
-      },
-      {
-        bank: "US Bank",
-        loanType: "Jumbo",
-        loanAmount: "$875,000",
-        interestRate: "7.05%",
-        terms: "30 years",
-        monthlyPayment: "$5,831",
-        points: "1.5",
-        info: "Luxury home financing with premium service"
-      }
-    ]
+    lastContact: "2025-01-18"
   }
 ];
 
@@ -202,7 +144,6 @@ const Leads = ({ leads: propsLeads = leads }) => {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedLead, setSelectedLead] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [loanMatchResults, setLoanMatchResults] = useState({});
   const leadsPerPage = 20;
 
   // Combine regular leads with customer data
@@ -263,22 +204,6 @@ const Leads = ({ leads: propsLeads = leads }) => {
         );
       default:
         return <Badge variant="secondary">{status}</Badge>;
-    }
-  };
-
-  const runLoanMatch = (leadId) => {
-    const lead = allLeads.find(l => l.id === leadId);
-    if (lead && lead.loanMatches) {
-      setLoanMatchResults({
-        ...loanMatchResults,
-        [leadId]: lead.loanMatches
-      });
-    } else {
-      // For non-customer leads, show placeholder
-      setLoanMatchResults({
-        ...loanMatchResults,
-        [leadId]: 'no-matches'
-      });
     }
   };
 
@@ -380,156 +305,112 @@ const Leads = ({ leads: propsLeads = leads }) => {
 
       {/* Leads List */}
       <div className="space-y-4">
-        {currentLeads.map((lead) => (
-          <Card key={lead.id} className="hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex gap-6">
-                {/* Left Side - Lead Information */}
-                <div className="flex-1 space-y-4">
-                  <div className="flex items-start justify-between">
+        {currentLeads.map((lead) => {
+          const loanOptions = generateLoanOptions(lead);
+          
+          return (
+            <Card key={lead.id} className="hover:shadow-md transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex gap-4">
+                  {/* Left Side - Lead Information (25% width) */}
+                  <div className="w-1/4 space-y-3">
                     <div>
-                      <h3 className="text-lg font-semibold text-slate-900">{lead.name}</h3>
+                      <h3 className="text-base font-semibold text-slate-900">{lead.name}</h3>
                       <div className="flex items-center space-x-2 mt-1">
                         {getStatusBadge(lead.status)}
-                        <span className="text-sm text-slate-600">Source: {lead.source}</span>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Contact Information */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 text-sm">
-                        <Mail className="w-4 h-4 text-slate-500" />
-                        <span>{lead.email}</span>
+                    {/* Contact Information - Condensed */}
+                    <div className="space-y-1 text-xs">
+                      <div className="flex items-center space-x-1">
+                        <Mail className="w-3 h-3 text-slate-500" />
+                        <span className="truncate">{lead.email}</span>
                       </div>
-                      <div className="flex items-center space-x-2 text-sm">
-                        <Phone className="w-4 h-4 text-slate-500" />
+                      <div className="flex items-center space-x-1">
+                        <Phone className="w-3 h-3 text-slate-500" />
                         <span>{lead.phone}</span>
                       </div>
-                      <div className="flex items-center space-x-2 text-sm">
-                        <MapPin className="w-4 h-4 text-slate-500" />
+                      <div className="flex items-center space-x-1">
+                        <MapPin className="w-3 h-3 text-slate-500" />
                         <span>{lead.location}</span>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 text-sm">
-                        <User className="w-4 h-4 text-slate-500" />
-                        <span>Age: {lead.age}</span>
-                      </div>
-                      <div className="flex items-center space-x-2 text-sm">
-                        <DollarSign className="w-4 h-4 text-slate-500" />
-                        <span>Income: {lead.income}</span>
-                      </div>
-                      <div className="flex items-center space-x-2 text-sm">
-                        <CreditCard className="w-4 h-4 text-slate-500" />
-                        <span>Credit: {lead.creditScore}</span>
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Social Media and Communities */}
-                  <div>
-                    <div className="text-sm font-medium text-slate-700 mb-2">Social & Communities</div>
-                    <div className="flex flex-wrap gap-2">
-                      {lead.social && Object.entries(lead.social).map(([platform, url]) => (
-                        <Badge key={platform} variant="outline" className="text-xs">
-                          {platform}
-                        </Badge>
-                      ))}
-                      {lead.communities && lead.communities.map((community, idx) => (
-                        <Badge key={idx} variant="secondary" className="text-xs">
-                          {community}
+                    {/* Demographics - Condensed */}
+                    <div className="space-y-1 text-xs">
+                      <div>Age: {lead.age} | Credit: {lead.creditScore}</div>
+                      <div>Income: {lead.income}</div>
+                    </div>
+
+                    {/* Social & Communities - Very condensed */}
+                    <div className="text-xs">
+                      <div className="text-slate-600 mb-1">Communities:</div>
+                      {lead.communities && lead.communities.slice(0, 2).map((community, idx) => (
+                        <Badge key={idx} variant="secondary" className="text-xs mr-1 mb-1">
+                          {community.split(' ')[0]}
                         </Badge>
                       ))}
                     </div>
+
+                    {/* Notes - Condensed */}
+                    {lead.notes && (
+                      <div className="text-xs">
+                        <div className="text-slate-600">Notes:</div>
+                        <p className="text-slate-600 line-clamp-2">{lead.notes}</p>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Notes */}
-                  {lead.notes && (
-                    <div>
-                      <div className="text-sm font-medium text-slate-700 mb-1">Notes</div>
-                      <p className="text-sm text-slate-600">{lead.notes}</p>
-                    </div>
-                  )}
-                </div>
+                  {/* Right Side - Loan Match (75% width) */}
+                  <div className="flex-1">
+                    <h4 className="text-lg font-semibold text-slate-900 mb-4">Loan Match</h4>
 
-                {/* Right Side - Loan Match */}
-                <div className="w-80 border-l pl-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-semibold text-slate-900">Loan Match</h4>
-                    <Button 
-                      onClick={() => runLoanMatch(lead.id)}
-                      size="sm"
-                      className="flex items-center space-x-2"
-                    >
-                      <Play className="w-4 h-4" />
-                      <span>Run</span>
-                    </Button>
-                  </div>
-
-                  {/* Loan Match Results */}
-                  {loanMatchResults[lead.id] && (
-                    <div className="space-y-4">
-                      {loanMatchResults[lead.id] === 'no-matches' ? (
-                        <div className="text-center text-slate-500 py-8">
-                          <Home className="w-12 h-12 mx-auto mb-2 text-slate-400" />
-                          <p>No loan matches available</p>
-                          <p className="text-xs">Convert to customer to see loan options</p>
-                        </div>
-                      ) : (
-                        <div className="grid grid-cols-3 gap-3">
-                          {loanMatchResults[lead.id].map((loan, idx) => (
-                            <div key={idx} className="border rounded-lg p-3 bg-slate-50">
-                              <div className="text-center mb-3">
-                                <h5 className="font-semibold text-sm text-slate-900">{loan.bank}</h5>
-                                <Badge variant="outline" className="text-xs mt-1">
-                                  {loan.loanType}
-                                </Badge>
-                              </div>
-                              <div className="space-y-2 text-xs">
-                                <div className="flex justify-between">
-                                  <span className="text-slate-600">Amount:</span>
-                                  <span className="font-medium">{loan.loanAmount}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-slate-600">Rate:</span>
-                                  <span className="font-medium text-green-600">{loan.interestRate}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-slate-600">Terms:</span>
-                                  <span className="font-medium">{loan.terms}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-slate-600">Payment:</span>
-                                  <span className="font-medium">{loan.monthlyPayment}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-slate-600">Points:</span>
-                                  <span className="font-medium">{loan.points}</span>
-                                </div>
-                                <div className="mt-2 pt-2 border-t">
-                                  <p className="text-xs text-slate-600">{loan.info}</p>
-                                </div>
-                              </div>
+                    {/* Three Loan Columns */}
+                    <div className="grid grid-cols-3 gap-4">
+                      {loanOptions.map((loan, idx) => (
+                        <div key={idx} className="border rounded-lg p-4 bg-slate-50">
+                          <div className="text-center mb-3">
+                            <h5 className="font-semibold text-sm text-slate-900">{loan.bank}</h5>
+                            <div className="flex justify-center space-x-1 mt-1">
+                              <Badge variant="outline" className="text-xs">
+                                {loan.loanType}
+                              </Badge>
+                              <Badge variant="secondary" className="text-xs">
+                                {loan.propertyType}
+                              </Badge>
                             </div>
-                          ))}
+                          </div>
+                          <div className="space-y-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Amount:</span>
+                              <span className="font-medium">{loan.loanAmount}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Rate:</span>
+                              <span className="font-medium text-green-600">{loan.interestRate}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Points:</span>
+                              <span className="font-medium">{loan.points}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Payment:</span>
+                              <span className="font-medium">{loan.monthlyPayment}</span>
+                            </div>
+                            <div className="mt-2 pt-2 border-t">
+                              <p className="text-xs text-slate-600">{loan.info}</p>
+                            </div>
+                          </div>
                         </div>
-                      )}
+                      ))}
                     </div>
-                  )}
-
-                  {!loanMatchResults[lead.id] && (
-                    <div className="text-center text-slate-400 py-8">
-                      <Home className="w-12 h-12 mx-auto mb-2" />
-                      <p>Click "Run" to see loan matches</p>
-                    </div>
-                  )}
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       {/* Pagination */}

@@ -11,20 +11,11 @@ import {
   Bot, 
   BarChart3, 
   Lightbulb, 
-  Settings,
-  TrendingUp,
-  Phone,
-  Mail,
-  MapPin,
-  ExternalLink,
-  CheckCircle,
-  Clock,
-  Pause,
-  AlertCircle,
-  Calendar
+  Calendar,
+  Settings
 } from 'lucide-react';
-import { campaigns, agents, kpis, insights, forums, settings } from '../mockData';
-import { leads } from '../leadsData';
+
+// Components
 import CampaignControl from './CampaignControl';
 import Campaigns from './Campaigns';
 import Leads from './Leads';
@@ -32,31 +23,32 @@ import Forums from './Forums';
 import Agents from './Agents';
 import KPIs from './KPIs';
 import Insights from './Insights';
-import Agenda from './Agenda';
 import SettingsTab from './SettingsTab';
+import Agenda from './Agenda';
+
+// Mock data
+import { mockData } from '../mockData';
 
 const Dashboard = () => {
-  const [activeTab, setActiveTab] = useState('campaign-control');
+  const [activeTab, setActiveTab] = useState('strategy');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-      <div className="container mx-auto p-6">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="container mx-auto px-6 py-8">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                LoanAI Pro
-              </h1>
-              <p className="text-slate-600 mt-2">Intelligent Mortgage Lead Management System</p>
+              <h1 className="text-3xl font-bold text-slate-800">LoanAI Pro</h1>
+              <p className="text-slate-600 mt-1">Intelligent Mortgage Lead Management System</p>
             </div>
             <div className="flex items-center space-x-4">
-              <div className="text-right">
-                <p className="text-sm text-slate-500">Welcome back</p>
-                <p className="font-semibold text-slate-700">{settings.broker.name}</p>
-              </div>
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-semibold">
-                DM
+              <span className="text-sm text-slate-600">Welcome back</span>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                  DM
+                </div>
+                <span className="text-sm font-medium text-slate-700">David Mitchell</span>
               </div>
             </div>
           </div>
@@ -66,11 +58,11 @@ const Dashboard = () => {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid grid-cols-9 w-full mb-8 bg-white/50 backdrop-blur-sm border shadow-sm">
             <TabsTrigger 
-              value="campaign-control" 
+              value="strategy" 
               className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Campaign Control</span>
+              <span>Strategy</span>
             </TabsTrigger>
             <TabsTrigger 
               value="campaigns" 
@@ -130,40 +122,40 @@ const Dashboard = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="campaign-control">
+          <TabsContent value="strategy">
             <CampaignControl />
           </TabsContent>
-
+          
           <TabsContent value="campaigns">
-            <Campaigns campaigns={campaigns} />
+            <Campaigns campaigns={mockData.campaigns} />
           </TabsContent>
-
+          
           <TabsContent value="leads">
-            <Leads leads={leads} />
+            <Leads leads={mockData.leads} />
           </TabsContent>
-
+          
           <TabsContent value="forums">
-            <Forums forums={forums} />
+            <Forums forums={mockData.forums} />
           </TabsContent>
-
+          
           <TabsContent value="agents">
-            <Agents agents={agents} />
+            <Agents agents={mockData.agents} />
           </TabsContent>
-
+          
           <TabsContent value="kpis">
-            <KPIs kpis={kpis} />
+            <KPIs kpis={mockData.kpis} />
           </TabsContent>
-
+          
           <TabsContent value="insights">
-            <Insights insights={insights} />
+            <Insights insights={mockData.insights} />
           </TabsContent>
-
+          
           <TabsContent value="agenda">
             <Agenda />
           </TabsContent>
-
+          
           <TabsContent value="settings">
-            <SettingsTab settings={settings} />
+            <SettingsTab settings={mockData.settings} />
           </TabsContent>
         </Tabs>
       </div>
