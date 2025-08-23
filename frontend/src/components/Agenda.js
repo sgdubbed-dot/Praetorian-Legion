@@ -274,7 +274,7 @@ const Agenda = () => {
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [tasks, setTasks] = useState(mockTasks);
-  const [tasksExpanded, setTasksExpanded] = useState(true);
+  const [tasksExpanded, setTasksExpanded] = useState(false);
 
   const handleSendMessage = () => {
     if (!inputMessage.trim()) return;
