@@ -225,64 +225,11 @@ const Agenda = () => {
 
   return (
     <div className="space-y-6">
-      {/* Chief of Staff Chat - Moved to Top */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <User className="w-5 h-5 text-blue-600" />
-            <span>Chief of Staff AI</span>
-            <Badge variant="secondary">
-              Online
-            </Badge>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col h-96">
-          <ScrollArea className="flex-1 pr-4 mb-4">
-            <div className="space-y-4">
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[80%] rounded-lg px-4 py-3 ${
-                      message.type === 'user'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-800'
-                    }`}
-                  >
-                    <div className="whitespace-pre-line">{message.content}</div>
-                    <div
-                      className={`text-xs mt-2 ${
-                        message.type === 'user' ? 'text-blue-100' : 'text-slate-500'
-                      }`}
-                    >
-                      {message.timestamp}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </ScrollArea>
-
-          <div className="flex space-x-2">
-            <Input
-              placeholder="Ask your Chief of Staff anything..."
-              value={inputMessage}
-              onChange={(e) => setInputMessage(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-              className="flex-1"
-            />
-            <Button onClick={handleSendMessage} className="px-4">
-              <Send className="w-4 h-4" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Communication Summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <div className="lg:col-span-3">
+      {/* Two Column Layout */}
+      <div className="flex gap-6">
+        {/* Left Column - Communication Summary + Prioritized Tasks */}
+        <div className="w-1/2 space-y-6">
+          {/* Communication Summary */}
           <Card>
             <CardHeader>
               <CardTitle>Communication Summary</CardTitle>
@@ -370,10 +317,106 @@ const Agenda = () => {
               </div>
             </CardContent>
           </Card>
+
+          {/* Prioritized Tasks */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Prioritized Tasks</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {tasks.map((task) => (
+                  <div key={task.id} className={`p-4 rounded-lg border ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
+                    <div className="flex items-start space-x-3">
+                      <button
+                        onClick={() => toggleTask(task.id)}
+                        className={`mt-1 ${task.completed ? 'text-green-600' : 'text-slate-400'}`}
+                      >
+                        <CheckCircle className="w-5 h-5" />
+                      </button>
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-2 mb-2">
+                          {getPriorityIcon(task.priority)}
+                          <h4 className={`font-semibold ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
+                            {task.activity}
+                          </h4>
+                          <span className="text-xs text-slate-500">{task.dueTime}</span>
+                        </div>
+                        <p className={`text-sm ${task.completed ? 'text-slate-400' : 'text-slate-700'}`}>
+                          {task.description}
+                        </p>
+                        {task.leadId && (
+                          <Badge variant="outline" className="mt-2 text-xs">
+                            Lead: {task.leadId}
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Communication Stats */}
-        <div className="space-y-6">
+        {/* Right Column - Chief of Staff Chat + Communication Stats */}
+        <div className="w-1/2 space-y-6">
+          {/* Chief of Staff Chat */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center space-x-2">
+                <User className="w-5 h-5 text-blue-600" />
+                <span>Chief of Staff AI</span>
+                <Badge variant="secondary">
+                  Online
+                </Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col h-96">
+              <ScrollArea className="flex-1 pr-4 mb-4">
+                <div className="space-y-4">
+                  {messages.map((message, index) => (
+                    <div
+                      key={index}
+                      className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                    >
+                      <div
+                        className={`max-w-[80%] rounded-lg px-4 py-3 ${
+                          message.type === 'user'
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-100 text-slate-800'
+                        }`}
+                      >
+                        <div className="whitespace-pre-line">{message.content}</div>
+                        <div
+                          className={`text-xs mt-2 ${
+                            message.type === 'user' ? 'text-blue-100' : 'text-slate-500'
+                          }`}
+                        >
+                          {message.timestamp}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+
+              <div className="flex space-x-2">
+                <Input
+                  placeholder="Ask your Chief of Staff anything..."
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                  className="flex-1"
+                />
+                <Button onClick={handleSendMessage} className="px-4">
+                  <Send className="w-4 h-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Communication Stats */}
           <Card>
             <CardHeader>
               <CardTitle>Communication Stats</CardTitle>
@@ -424,100 +467,6 @@ const Agenda = () => {
             </CardContent>
           </Card>
         </div>
-      </div>
-
-      {/* Tasks and Communication Stats */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Prioritized Tasks */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Prioritized Tasks</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {tasks.map((task) => (
-                <div key={task.id} className={`p-4 rounded-lg border ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
-                  <div className="flex items-start space-x-3">
-                    <button
-                      onClick={() => toggleTask(task.id)}
-                      className={`mt-1 ${task.completed ? 'text-green-600' : 'text-slate-400'}`}
-                    >
-                      <CheckCircle className="w-5 h-5" />
-                    </button>
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-2">
-                        {getPriorityIcon(task.priority)}
-                        <h4 className={`font-semibold ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
-                          {task.activity}
-                        </h4>
-                        <span className="text-xs text-slate-500">{task.dueTime}</span>
-                      </div>
-                      <p className={`text-sm ${task.completed ? 'text-slate-400' : 'text-slate-700'}`}>
-                        {task.description}
-                      </p>
-                      {task.leadId && (
-                        <Badge variant="outline" className="mt-2 text-xs">
-                          Lead: {task.leadId}
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Communication Stats - Moved from top */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Communication Stats</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 gap-3">
-              <div className="flex justify-between items-center">
-                <div className="flex items-center space-x-2">
-                  <Mail className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm">Emails</span>
-                </div>
-                <span className="font-semibold">{totalCommunications.emails}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <div className="flex items-center space-x-2">
-                  <MessageSquare className="w-4 h-4 text-green-600" />
-                  <span className="text-sm">Texts</span>
-                </div>
-                <span className="font-semibold">{totalCommunications.texts}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <div className="flex items-center space-x-2">
-                  <Phone className="w-4 h-4 text-purple-600" />
-                  <span className="text-sm">Voicemails</span>
-                </div>
-                <span className="font-semibold">{totalCommunications.voicemails}</span>
-              </div>
-            </div>
-            
-            <div className="border-t pt-4 space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-red-700">High Priority</span>
-                <span className="font-semibold text-red-700">{totalCommunications.high}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-orange-700">Medium Priority</span>
-                <span className="font-semibold text-orange-700">{totalCommunications.medium}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-blue-700">Low Priority</span>
-                <span className="font-semibold text-blue-700">{totalCommunications.low}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-slate-600">Junk</span>
-                <span className="font-semibold text-slate-600">{totalCommunications.junk}</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
