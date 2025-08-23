@@ -264,11 +264,6 @@ const SettingsTab = ({ settings }) => {
                   Update
                 </Button>
               </div>
-
-              <Button size="sm" className="w-full">
-                <Shield className="w-4 h-4 mr-2" />
-                Security Settings
-              </Button>
             </CardContent>
           </Card>
 
