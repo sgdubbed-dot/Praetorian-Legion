@@ -16,7 +16,11 @@ import {
   Trash2,
   Eye,
   Plus,
-  Minus
+  Minus,
+  ChevronDown,
+  ChevronUp,
+  MessageCircle2,
+  Bell
 } from 'lucide-react';
 
 // Mock data for communications
@@ -91,7 +95,10 @@ const mockTasks = [
     description: 'Contact client immediately regarding pre-approval expiration. Arrange rate lock extension and coordinate with Cedar Park property timeline.',
     dueTime: '10:00 AM Today',
     leadId: 'L001',
-    completed: false
+    completed: false,
+    progress: 'in process',
+    status: 'callback',
+    reminder: 'email'
   },
   {
     id: 2,
@@ -100,7 +107,10 @@ const mockTasks = [
     description: 'Finalize closing documentation for Robert Thompson VA loan. Schedule final walkthrough and coordinate with title company.',
     dueTime: '2:00 PM Today',
     leadId: 'L004',
-    completed: false
+    completed: false,
+    progress: 'waiting on callback',
+    status: 'pending',
+    reminder: 'text'
   },
   {
     id: 3,
@@ -109,7 +119,10 @@ const mockTasks = [
     description: 'Prepare competitive rate quote for Michael Chen investment property. Include comparison with conventional rates.',
     dueTime: 'End of Day',
     leadId: 'L002',
-    completed: false
+    completed: false,
+    progress: 'in process',
+    status: 'active',
+    reminder: 'email'
   },
   {
     id: 4,
@@ -118,7 +131,10 @@ const mockTasks = [
     description: 'Coordinate appraisal appointment for Jennifer Martinez refinance application. Target date within 7 days.',
     dueTime: 'Tomorrow AM',
     leadId: 'L003',
-    completed: true
+    completed: true,
+    progress: 'completed',
+    status: 'completed',
+    reminder: 'none'
   },
   {
     id: 5,
@@ -127,7 +143,10 @@ const mockTasks = [
     description: 'Review and optimize dead lead resurrection email sequences based on December performance data.',
     dueTime: 'This Week',
     leadId: null,
-    completed: false
+    completed: false,
+    progress: 'waiting on callback',
+    status: 'pending',
+    reminder: 'email'
   }
 ];
 
@@ -141,6 +160,7 @@ const Agenda = () => {
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [tasks, setTasks] = useState(mockTasks);
+  const [tasksExpanded, setTasksExpanded] = useState(true);
 
   const handleSendMessage = () => {
     if (!inputMessage.trim()) return;
@@ -199,6 +219,32 @@ const Agenda = () => {
     }
   };
 
+  const getProgressBadge = (progress) => {
+    switch (progress) {
+      case 'in process':
+        return <Badge className="bg-blue-100 text-blue-800">In Process</Badge>;
+      case 'waiting on callback':
+        return <Badge className="bg-yellow-100 text-yellow-800">Waiting Callback</Badge>;
+      case 'completed':
+        return <Badge className="bg-green-100 text-green-800">Completed</Badge>;
+      default:
+        return <Badge variant="secondary">{progress}</Badge>;
+    }
+  };
+
+  const getReminderIcon = (reminder) => {
+    switch (reminder) {
+      case 'email':
+        return <Mail className="w-3 h-3 text-blue-600" />;
+      case 'text':
+        return <MessageSquare className="w-3 h-3 text-green-600" />;
+      case 'none':
+        return null;
+      default:
+        return <Bell className="w-3 h-3 text-slate-600" />;
+    }
+  };
+
   const getTypeIcon = (type) => {
     switch (type) {
       case 'email':
@@ -225,9 +271,82 @@ const Agenda = () => {
 
   return (
     <div className="space-y-6">
+      {/* Prioritized Tasks - Top, Horizontal, Collapsible */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>Prioritized Tasks</CardTitle>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTasksExpanded(!tasksExpanded)}
+              className="p-1 h-auto"
+            >
+              {tasksExpanded ? (
+                <ChevronUp className="w-4 h-4" />
+              ) : (
+                <ChevronDown className="w-4 h-4" />
+              )}
+            </Button>
+          </div>
+        </CardHeader>
+        {tasksExpanded && (
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {tasks.map((task) => (
+                <div key={task.id} className={`p-4 rounded-lg border ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
+                  <div className="space-y-3">
+                    <div className="flex items-start space-x-3">
+                      <button
+                        onClick={() => toggleTask(task.id)}
+                        className={`mt-1 ${task.completed ? 'text-green-600' : 'text-slate-400'}`}
+                      >
+                        <CheckCircle className="w-5 h-5" />
+                      </button>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center space-x-2 mb-2">
+                          {getPriorityIcon(task.priority)}
+                          <h4 className={`font-semibold text-sm ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
+                            {task.activity}
+                          </h4>
+                        </div>
+                        <p className={`text-xs mb-2 ${task.completed ? 'text-slate-400' : 'text-slate-700'}`}>
+                          {task.description}
+                        </p>
+                        
+                        {/* Progress and Status */}
+                        <div className="space-y-2">
+                          {getProgressBadge(task.progress)}
+                          <div className="flex items-center space-x-2 text-xs">
+                            <span className="text-slate-500">Due: {task.dueTime}</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            {getReminderIcon(task.reminder) && (
+                              <div className="flex items-center space-x-1">
+                                {getReminderIcon(task.reminder)}
+                                <span className="text-xs text-slate-600">Reminder</span>
+                              </div>
+                            )}
+                            {task.leadId && (
+                              <Badge variant="outline" className="text-xs">
+                                {task.leadId}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        )}
+      </Card>
+
       {/* Two Column Layout */}
       <div className="flex gap-6">
-        {/* Left Column - Communication Summary + Prioritized Tasks */}
+        {/* Left Column - Communication Summary */}
         <div className="w-1/2 space-y-6">
           {/* Communication Summary */}
           <Card>
@@ -317,46 +436,6 @@ const Agenda = () => {
               </div>
             </CardContent>
           </Card>
-
-          {/* Prioritized Tasks */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Prioritized Tasks</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {tasks.map((task) => (
-                  <div key={task.id} className={`p-4 rounded-lg border ${task.completed ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-300'}`}>
-                    <div className="flex items-start space-x-3">
-                      <button
-                        onClick={() => toggleTask(task.id)}
-                        className={`mt-1 ${task.completed ? 'text-green-600' : 'text-slate-400'}`}
-                      >
-                        <CheckCircle className="w-5 h-5" />
-                      </button>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2 mb-2">
-                          {getPriorityIcon(task.priority)}
-                          <h4 className={`font-semibold ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
-                            {task.activity}
-                          </h4>
-                          <span className="text-xs text-slate-500">{task.dueTime}</span>
-                        </div>
-                        <p className={`text-sm ${task.completed ? 'text-slate-400' : 'text-slate-700'}`}>
-                          {task.description}
-                        </p>
-                        {task.leadId && (
-                          <Badge variant="outline" className="mt-2 text-xs">
-                            Lead: {task.leadId}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
         {/* Right Column - Chief of Staff Chat + Communication Stats */}
@@ -442,7 +521,7 @@ const Agenda = () => {
                     <Phone className="w-4 h-4 text-purple-600" />
                     <span className="text-sm">Voicemails</span>
                   </div>
-                  <span className="font-semibold">{totalCommunications.voicemails}</span>
+                  <span className="font-semibull">{totalCommunications.voicemails}</span>
                 </div>
               </div>
               
