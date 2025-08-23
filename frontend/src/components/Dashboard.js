@@ -127,27 +127,27 @@ const Dashboard = () => {
           </TabsContent>
           
           <TabsContent value="campaigns">
-            <Campaigns campaigns={mockData.campaigns} />
+            <Campaigns campaigns={campaigns} />
           </TabsContent>
           
           <TabsContent value="leads">
-            <Leads leads={mockData.leads} />
+            <Leads />
           </TabsContent>
           
           <TabsContent value="forums">
-            <Forums forums={mockData.forums} />
+            <Forums forums={forums} />
           </TabsContent>
           
           <TabsContent value="agents">
-            <Agents agents={mockData.agents} />
+            <Agents agents={agents} />
           </TabsContent>
           
           <TabsContent value="kpis">
-            <KPIs kpis={mockData.kpis} />
+            <KPIs kpis={kpis} />
           </TabsContent>
           
           <TabsContent value="insights">
-            <Insights insights={mockData.insights} />
+            <Insights insights={insights} />
           </TabsContent>
           
           <TabsContent value="agenda">
@@ -155,7 +155,7 @@ const Dashboard = () => {
           </TabsContent>
           
           <TabsContent value="settings">
-            <SettingsTab settings={mockData.settings} />
+            <SettingsTab settings={settings} />
           </TabsContent>
         </Tabs>
       </div>
