@@ -214,12 +214,12 @@ const SettingsTab = ({ settings }) => {
             </CardContent>
           </Card>
 
-          {/* Account Settings */}
-          <Card>
+          {/* Account Settings & Support Combined */}
+          <Card className="h-80">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center space-x-2 text-lg">
                 <Settings className="w-5 h-5 text-slate-600" />
-                <span>Account Settings</span>
+                <span>Account & Support</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -246,49 +246,7 @@ const SettingsTab = ({ settings }) => {
                 </div>
                 <Button variant="outline" size="sm">Export</Button>
               </div>
-            </CardContent>
-          </Card>
 
-          {/* Security */}
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-lg">
-                <Shield className="w-5 h-5 text-red-600" />
-                <span>Security</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-sm">Two-Factor Authentication</p>
-                  <p className="text-xs text-slate-600">Add extra security to your account</p>
-                </div>
-                <Badge variant="outline" className="text-orange-600">
-                  Not Enabled
-                </Badge>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-sm">Password</p>
-                  <p className="text-xs text-slate-600">Last updated 3 months ago</p>
-                </div>
-                <Button variant="outline" size="sm">
-                  Update
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Support */}
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center space-x-2 text-lg">
-                <Headphones className="w-5 h-5 text-green-600" />
-                <span>Support</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-medium text-sm">Help Center</p>
