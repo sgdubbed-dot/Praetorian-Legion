@@ -31,9 +31,9 @@ const SettingsTab = ({ settings }) => {
         <div className="space-y-4">
           {/* Broker Profile */}
       <Card>
-        <CardHeader>
+        <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center space-x-2">
+            <CardTitle className="flex items-center space-x-2 text-lg">
               <User className="w-5 h-5 text-blue-600" />
               <span>Broker Profile</span>
             </CardTitle>
@@ -47,75 +47,58 @@ const SettingsTab = ({ settings }) => {
             </Button>
           </div>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-start space-x-6">
-            <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+        <CardContent className="space-y-4">
+          <div className="flex items-start space-x-4">
+            <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
               DM
             </div>
-            <div className="flex-1 space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-sm font-medium text-slate-600">Full Name</label>
-                  {editMode ? (
-                    <Input defaultValue={settings.broker.name} className="mt-1" />
-                  ) : (
-                    <p className="text-lg font-semibold text-slate-900 mt-1">{settings.broker.name}</p>
-                  )}
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-slate-600">Title</label>
-                  {editMode ? (
-                    <Input defaultValue={settings.broker.title} className="mt-1" />
-                  ) : (
-                    <p className="text-slate-700 mt-1">{settings.broker.title}</p>
-                  )}
-                </div>
+            <div className="flex-1 space-y-2">
+              <div>
+                <label className="text-sm font-medium text-slate-700">Name</label>
+                {editMode ? (
+                  <Input defaultValue={settings.broker.name} className="mt-1" />
+                ) : (
+                  <p className="text-sm text-slate-900 mt-1">{settings.broker.name}</p>
+                )}
               </div>
               
               <div>
-                <label className="text-sm font-medium text-slate-600">License Number</label>
+                <label className="text-sm font-medium text-slate-700">Email</label>
                 {editMode ? (
-                  <Input defaultValue={settings.broker.license} className="mt-1" />
+                  <Input defaultValue={settings.broker.email} className="mt-1" />
                 ) : (
-                  <p className="text-slate-700 mt-1">{settings.broker.license}</p>
+                  <p className="text-sm text-slate-900 mt-1">{settings.broker.email}</p>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Contact Information */}
-          <div className="pt-6 border-t space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Contact Information</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <Phone className="w-4 h-4 text-slate-500" />
-                  {editMode ? (
-                    <Input defaultValue={settings.broker.phone} className="flex-1" />
-                  ) : (
-                    <span className="text-slate-700">{settings.broker.phone}</span>
-                  )}
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Mail className="w-4 h-4 text-slate-500" />
-                  {editMode ? (
-                    <Input defaultValue={settings.broker.email} className="flex-1" />
-                  ) : (
-                    <span className="text-slate-700">{settings.broker.email}</span>
-                  )}
-                </div>
-              </div>
-              <div>
-                <div className="flex items-start space-x-3">
-                  <MapPin className="w-4 h-4 text-slate-500 mt-1" />
-                  {editMode ? (
-                    <Input defaultValue={settings.broker.address} className="flex-1" />
-                  ) : (
-                    <span className="text-slate-700">{settings.broker.address}</span>
-                  )}
-                </div>
-              </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm font-medium text-slate-700">Phone</label>
+              {editMode ? (
+                <Input defaultValue={settings.broker.phone} className="mt-1" />
+              ) : (
+                <p className="text-sm text-slate-900 mt-1">{settings.broker.phone}</p>
+              )}
             </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700">License</label>
+              {editMode ? (
+                <Input defaultValue={settings.broker.license} className="mt-1" />
+              ) : (
+                <p className="text-sm text-slate-900 mt-1">{settings.broker.license}</p>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <label className="text-sm font-medium text-slate-700">Business Address</label>
+            {editMode ? (
+              <Input defaultValue={settings.broker.address} className="mt-1" />
+            ) : (
+              <p className="text-sm text-slate-900 mt-1">{settings.broker.address}</p>
+            )}
           </div>
         </CardContent>
       </Card>
