@@ -19,7 +19,7 @@ import {
   Minus,
   ChevronDown,
   ChevronUp,
-  MessageCircle2,
+  Database,
   Bell
 } from 'lucide-react';
 
