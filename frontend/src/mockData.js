@@ -130,7 +130,67 @@ export const campaigns = [
     }
   },
   {
-    id: 1,
+    id: 2,
+    name: "Loan Match Social Media Marketing",
+    type: "Lead Discovery",
+    status: "running",
+    created: "2024-12-15", 
+    leads: 78,
+    description: "Promote AI-powered loan matching technology that scans hundreds of lenders to find optimal loan products for each buyer's unique situation.",
+    platforms: ["Facebook", "LinkedIn", "YouTube", "TikTok", "Instagram"],
+    details: {
+      targetAudience: "Home buyers and refinancers",
+      lendersCompared: "200+ lenders",
+      avgTimeSaved: "15+ hours research",
+      valueProposition: "Best rates guaranteed",
+      conversionRate: "24.3%",
+      campaignLength: "4 months",
+      touchPoints: ["Educational content", "Rate comparison tools", "Loan match demos", "Success stories"],
+      currentProgress: "78 leads using Loan Match AI, 19 matches completed"
+    }
+  },
+  {
+    id: 3,
+    name: "Instagram Advertising Campaign", 
+    type: "Lead Discovery",
+    status: "running",
+    created: "2024-12-10",
+    leads: 89,
+    description: "Target millennial and Gen-Z first-time homebuyers through Instagram's visual storytelling platform with home-buying success stories and mortgage education.",
+    platforms: ["Instagram", "Facebook", "Messenger"],
+    details: {
+      targetDemographic: "Ages 22-38",
+      contentTypes: "Stories, Reels, Carousel ads",
+      avgEngagementRate: "4.2%",
+      followersGained: "2,847",
+      conversionRate: "16.8%",
+      campaignLength: "6 months",
+      touchPoints: ["Home transformation posts", "Mortgage calculators", "Closing day celebrations", "Influencer partnerships"],
+      currentProgress: "89 leads from Instagram, 15 pre-approvals generated"
+    }
+  },
+  {
+    id: 4,
+    name: "Competition Advertising Discovery & Analysis",
+    type: "Research",
+    status: "running", 
+    created: "2024-12-05",
+    leads: 56,
+    description: "Comprehensive competitive intelligence campaign analyzing competitor advertising strategies, target audiences, ad spend, creative approaches, and identifying market gaps.",
+    platforms: ["Facebook Ad Library", "Google Ads", "LinkedIn", "YouTube", "SEMrush", "SpyFu"],
+    details: {
+      competitorsTracked: "25 major lenders",
+      adsAnalyzed: "500+ active ads",
+      spendTracking: "$2.3M monthly combined",
+      gapsIdentified: "12 market opportunities",
+      conversionRate: "31.2%",
+      campaignLength: "Ongoing research",
+      touchPoints: ["Ad intelligence reports", "Competitor analysis", "Market gap identification", "Strategic recommendations"],
+      currentProgress: "56 leads from competitive insights, 18 gap opportunities identified"
+    }
+  },
+  {
+    id: 5,
     name: "First-Time Homebuyer Outreach", 
     type: "Lead Discovery",
     status: "running",
