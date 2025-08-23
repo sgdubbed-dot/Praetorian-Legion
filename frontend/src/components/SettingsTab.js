@@ -25,7 +25,11 @@ const SettingsTab = ({ settings }) => {
 
   return (
     <div className="space-y-4">
-      {/* Broker Profile */}
+      {/* Two Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left Column */}
+        <div className="space-y-4">
+          {/* Broker Profile */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
