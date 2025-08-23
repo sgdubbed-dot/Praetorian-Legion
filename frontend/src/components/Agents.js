@@ -78,6 +78,8 @@ const Agents = ({ agents }) => {
       return <Bot className="w-5 h-5 text-indigo-600" />;
     } else if (name.toLowerCase().includes('compliance')) {
       return <Shield className="w-5 h-5 text-red-600" />;
+    } else if (name.toLowerCase().includes('loan match')) {
+      return <TrendingUp className="w-5 h-5 text-cyan-600" />;
     }
     return <Bot className="w-5 h-5 text-slate-600" />;
   };
