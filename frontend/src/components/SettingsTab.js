@@ -161,60 +161,48 @@ const SettingsTab = ({ settings }) => {
         {/* Right Column */}
         <div className="space-y-4">
           {/* Subscription */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <Crown className="w-5 h-5 text-purple-600" />
-            <span>Subscription</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border border-purple-100">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
-                <Crown className="w-6 h-6 text-white" />
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Crown className="w-5 h-5 text-yellow-600" />
+                <span>Subscription</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-center p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                <Crown className="w-8 h-8 text-yellow-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-yellow-900">{settings.subscription.plan}</h3>
+                <p className="text-sm text-yellow-700">Unlimited leads & AI agents</p>
+                <p className="text-2xl font-bold text-yellow-900 mt-2">$299/month</p>
               </div>
-              <div>
-                <p className="text-lg font-bold text-slate-900">{settings.subscription.plan}</p>
-                <p className="text-sm text-slate-600">Active subscription</p>
-              </div>
-            </div>
-            <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
-              <CheckCircle className="w-3 h-3 mr-1" />
-              {settings.subscription.status}
-            </Badge>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <p className="text-sm font-medium text-slate-600">Renewal Date</p>
-              <div className="flex items-center space-x-2 mt-1">
-                <Calendar className="w-4 h-4 text-slate-500" />
-                <span className="text-slate-700">{settings.subscription.renewalDate}</span>
-              </div>
-            </div>
-            <div className="text-right">
-              <Button variant="outline" size="sm">
-                <CreditCard className="w-4 h-4 mr-2" />
-                Manage Billing
-              </Button>
-            </div>
-          </div>
-
-          {/* Features */}
-          <div>
-            <p className="text-sm font-medium text-slate-600 mb-3">Plan Features</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {settings.subscription.features.map((feature, index) => (
-                <div key={index} className="flex items-center space-x-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-slate-700">{feature}</span>
+              
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-600">Billing Cycle</span>
+                  <span className="font-medium">Monthly</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-600">Next Billing</span>
+                  <span className="font-medium">{settings.subscription.renewalDate}</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-600">Status</span>
+                  <span className="font-medium">{settings.subscription.status}</span>
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="flex-1">
+                  <CreditCard className="w-4 h-4 mr-2" />
+                  Update Payment
+                </Button>
+                <Button variant="outline" size="sm" className="flex-1">
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Change Plan
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Security */}
           <Card>
