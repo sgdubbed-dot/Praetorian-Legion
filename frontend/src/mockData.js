@@ -441,6 +441,24 @@ export const agents = [
       "Tracking state-level licensing requirement updates across 12 states",
       "Ensuring social media content adheres to platform terms of service"
     ]
+  },
+  {
+    id: 7,
+    name: "Loan Match Agent",
+    status: "active",
+    activity: "Matching customer profiles with optimal loan products",
+    description: "Customer Loan Matching",
+    purpose: "Optimal loan product matching and comparison",
+    tasksCompleted: 94,
+    successRate: "92%",
+    lastActive: "1 minute ago",
+    activities: [
+      "Analyzing customer credit profiles for optimal loan product matching",
+      "Comparing rates across 25+ lender partners for best customer fit",
+      "Processing loan scenario comparisons for FHA, conventional, and jumbo products",
+      "Evaluating non-QM loan options for self-employed and alternative documentation clients",
+      "Generating personalized loan recommendations with payment projections"
+    ]
   }
 ];
 
