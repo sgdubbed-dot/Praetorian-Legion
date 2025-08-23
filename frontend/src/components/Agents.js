@@ -249,7 +249,7 @@ const Agents = ({ agents }) => {
                   <div className="flex items-center space-x-3 mb-4">
                     {getAgentIcon(selectedAgent.name)}
                     <div>
-                      <h3 className="font-semibold text-lg">{selectedAgent.name}</h3>
+                      <h3 className="font-semibold text-lg">{selectedAgent.name.replace(' Agent', '')}</h3>
                       <p className="text-sm text-slate-600">{selectedAgent.description}</p>
                     </div>
                     {getStatusBadge(selectedAgent.status)}
