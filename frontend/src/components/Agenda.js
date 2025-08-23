@@ -25,7 +25,7 @@ import {
 
 // Mock data for communications
 const mockCommunications = {
-  high: [
+  email: [
     {
       id: 1,
       type: 'email',
@@ -33,56 +33,134 @@ const mockCommunications = {
       subject: 'URGENT: Pre-approval expires tomorrow',
       summary: 'Lead Sarah Johnson needs immediate action - pre-approval expires 12/17. Ready to submit offer on Cedar Park property. Requires rate lock extension.',
       timestamp: '2 hours ago',
+      priority: 'high',
       leadStatus: 'hot'
     },
     {
       id: 2,
-      type: 'voicemail',
-      from: 'Robert Thompson',
-      subject: 'VA Loan Closing Questions',
-      summary: 'Navy veteran with questions about VA loan closing process. Scheduled for 12/20 but confused about final walkthrough timing.',
-      timestamp: '4 hours ago',
-      leadStatus: 'hot'
-    }
-  ],
-  medium: [
-    {
-      id: 3,
-      type: 'text',
-      from: 'Michael Chen',
-      subject: 'Investment Property Rates',
-      summary: 'Follow-up on investment property financing rates. Comparing with other lenders. Needs response within 24 hours to maintain interest.',
-      timestamp: '6 hours ago',
-      leadStatus: 'warm'
-    },
-    {
-      id: 4,
       type: 'email',
       from: 'jennifer.martinez@yahoo.com',
       subject: 'Refinance Application Status',
       summary: 'Refinance application submitted last week. Client asking for status update and timeline for appraisal scheduling.',
       timestamp: '1 day ago',
+      priority: 'medium',
       leadStatus: 'warm'
-    }
-  ],
-  low: [
+    },
     {
-      id: 5,
+      id: 3,
+      type: 'email',
+      from: 'michael.wilson@gmail.com',
+      subject: 'FHA Loan Documentation Questions',
+      summary: 'First-time buyer needs clarification on required documentation for FHA loan. Specifically asking about employment verification.',
+      timestamp: '4 hours ago',
+      priority: 'medium',
+      leadStatus: 'warm'
+    },
+    {
+      id: 4,
       type: 'email',
       from: 'info@austinhomevalues.com',
       subject: 'Market Report - December 2024',
       summary: 'Monthly market report showing Austin home values up 3.2%. Contains useful data for client conversations about equity positions.',
       timestamp: '2 days ago',
+      priority: 'low',
       leadStatus: 'informational'
+    }
+  ],
+  text: [
+    {
+      id: 5,
+      type: 'text',
+      from: 'Robert Thompson',
+      subject: 'VA Loan Closing Date',
+      summary: 'Navy veteran confirming closing date for VA loan. Wants to ensure all paperwork is ready for 12/20 closing.',
+      timestamp: '1 hour ago',
+      priority: 'high',
+      leadStatus: 'hot'
     },
     {
       id: 6,
+      type: 'text',
+      from: 'Michael Chen',
+      subject: 'Investment Property Rates',
+      summary: 'Follow-up on investment property financing rates. Comparing with other lenders. Needs response within 24 hours to maintain interest.',
+      timestamp: '6 hours ago',
+      priority: 'medium',
+      leadStatus: 'warm'
+    },
+    {
+      id: 7,
       type: 'text',
       from: 'David Rodriguez',
       subject: 'Thank you follow-up',
       summary: 'Recently resurrected lead thanking for market update email. Showing renewed interest in cash-out refinance options.',
       timestamp: '3 days ago',
+      priority: 'low',
       leadStatus: 'cold'
+    }
+  ],
+  voicemail: [
+    {
+      id: 8,
+      type: 'voicemail',
+      from: 'Lisa Park',
+      subject: 'Jumbo Loan Application',
+      summary: 'High-net-worth client interested in jumbo loan for $850K purchase. Requesting consultation appointment this week.',
+      timestamp: '3 hours ago',
+      priority: 'high',
+      leadStatus: 'hot'
+    },
+    {
+      id: 9,
+      type: 'voicemail',
+      from: 'James Peterson',
+      subject: 'Refinance Rate Inquiry',
+      summary: 'Existing customer asking about current refinance rates. Mentioned competitor quoted 6.75%, wants to know if we can beat it.',
+      timestamp: '5 hours ago',
+      priority: 'medium',
+      leadStatus: 'warm'
+    },
+    {
+      id: 10,
+      type: 'voicemail',
+      from: 'Amanda Foster',
+      subject: 'First-time buyer questions',
+      summary: 'Young professional asking about FHA vs conventional loans. Wants to understand down payment requirements and PMI.',
+      timestamp: '1 day ago',
+      priority: 'medium',
+      leadStatus: 'cold'
+    }
+  ],
+  crm: [
+    {
+      id: 11,
+      type: 'crm',
+      from: 'Bonzo CRM Alert',
+      subject: 'Pipeline Update: 5 loans advancing',
+      summary: '5 loans moved to underwriting stage: Thompson (VA), Martinez (Refinance), Chen (Investment), Park (Jumbo), Wilson (FHA). All docs complete.',
+      timestamp: '30 minutes ago',
+      priority: 'medium',
+      leadStatus: 'system'
+    },
+    {
+      id: 12,
+      type: 'crm',
+      from: 'Bonzo CRM Alert',
+      subject: 'Task Reminders: 3 follow-ups due',
+      summary: 'Automated reminder: 3 lead follow-ups due today - Johnson (rate lock), Peterson (refinance quote), Foster (consultation scheduling).',
+      timestamp: '1 hour ago',
+      priority: 'high',
+      leadStatus: 'system'
+    },
+    {
+      id: 13,
+      type: 'crm',
+      from: 'Bonzo CRM Alert',
+      subject: 'Lead Scoring Update',
+      summary: 'Lead scoring algorithm updated 8 prospects: 3 moved to hot, 4 to warm, 1 to cold based on recent engagement patterns.',
+      timestamp: '2 hours ago',
+      priority: 'low',
+      leadStatus: 'system'
     }
   ]
 };
