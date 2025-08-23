@@ -17,7 +17,8 @@ import {
   Zap,
   Shield,
   Headphones,
-  Globe
+  Globe,
+  Plus
 } from 'lucide-react';
 
 const SettingsTab = ({ settings }) => {
