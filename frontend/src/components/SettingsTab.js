@@ -324,6 +324,8 @@ const SettingsTab = ({ settings }) => {
           </div>
         </CardContent>
       </Card>
+        </div>
+      </div>
     </div>
   );
 };
