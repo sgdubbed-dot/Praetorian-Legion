@@ -58,7 +58,7 @@ const Dashboard = () => {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid grid-cols-9 w-full mb-8 bg-white/50 backdrop-blur-sm border shadow-sm">
             <TabsTrigger 
-              value="strategy" 
+              value="campaign-control" 
               className="flex items-center space-x-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg"
             >
               <MessageSquare className="w-4 h-4" />
