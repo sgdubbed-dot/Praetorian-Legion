@@ -151,6 +151,19 @@ const SettingsTab = ({ settings }) => {
                 </div>
                 <Button variant="outline" size="sm">Connect</Button>
               </div>
+
+              <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-slate-400 rounded flex items-center justify-center">
+                    <Globe className="w-4 h-4 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-sm">Social Media</p>
+                    <p className="text-xs text-slate-600">Facebook, Instagram, LinkedIn</p>
+                  </div>
+                </div>
+                <Button variant="outline" size="sm">Connect</Button>
+              </div>
             </CardContent>
           </Card>
         </div>
