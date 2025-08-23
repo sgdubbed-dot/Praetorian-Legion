@@ -104,56 +104,52 @@ const SettingsTab = ({ settings }) => {
         </CardContent>
       </Card>
 
-          {/* CRM Integration */}
+          {/* Integrations */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Zap className="w-5 h-5 text-orange-600" />
-                <span>CRM Integration</span>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center space-x-2 text-lg">
+                <Zap className="w-5 h-5 text-purple-600" />
+                <span>Integrations</span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center justify-between p-4 bg-green-50 rounded-lg border border-green-100">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center">
-                    <Globe className="w-6 h-6 text-white" />
+            <CardContent className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center">
+                    <CheckCircle className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="text-lg font-semibold text-slate-900">{settings.integrations.crm.name}</p>
-                    <p className="text-sm text-slate-600">Customer Relationship Management</p>
+                    <p className="font-medium text-sm">{settings.integrations.crm.name}</p>
+                    <p className="text-xs text-green-700">Connected - Syncing leads</p>
                   </div>
                 </div>
-                <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                  {settings.integrations.crm.status}
-                </Badge>
+                <Badge className="bg-green-100 text-green-800">Active</Badge>
               </div>
 
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-slate-600">Last Sync</p>
-                    <p className="text-slate-700">{settings.integrations.crm.lastSync}</p>
+              <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-slate-400 rounded flex items-center justify-center">
+                    <Mail className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-slate-600">Sync Status</p>
-                    <div className="flex items-center space-x-2 mt-1">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="text-sm text-green-600 font-medium">{settings.integrations.crm.syncStatus}</span>
-                    </div>
+                    <p className="font-medium text-sm">Email Marketing</p>
+                    <p className="text-xs text-slate-600">Connect Mailchimp or Constant Contact</p>
                   </div>
                 </div>
+                <Button variant="outline" size="sm">Connect</Button>
+              </div>
 
-                <div className="flex gap-2 pt-4 border-t">
-                  <Button size="sm" className="flex-1">
-                    <RefreshCw className="w-4 h-4 mr-2" />
-                    Sync Now
-                  </Button>
-                  <Button variant="outline" size="sm" className="flex-1">
-                    <Settings className="w-4 h-4 mr-2" />
-                    Configure
-                  </Button>
+              <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-slate-400 rounded flex items-center justify-center">
+                    <Calendar className="w-4 h-4 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-sm">Calendar Sync</p>
+                    <p className="text-xs text-slate-600">Google Calendar or Outlook</p>
+                  </div>
                 </div>
+                <Button variant="outline" size="sm">Connect</Button>
               </div>
             </CardContent>
           </Card>
