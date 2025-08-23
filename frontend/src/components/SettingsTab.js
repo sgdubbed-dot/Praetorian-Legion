@@ -31,7 +31,7 @@ const SettingsTab = ({ settings }) => {
         {/* Left Column */}
         <div className="space-y-4">
           {/* Broker Profile */}
-      <Card>
+      <Card className="h-80">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center space-x-2 text-lg">
